@@ -9,6 +9,43 @@ Düz HTML, CSS ve JavaScript'tir: derleme, sunucu ya da başka kütüphane istem
 
 Harita, [turkiye-haritasi](https://github.com/murmor1/turkiye-haritasi) kütüphanesiyle çizilir; kopyası bu deponun içindedir.
 
+## Örnekler
+
+Bütün resimler uydurma örnek veri gösterir; gerçek seçim sonucu değildir. Resme ya da başlığa tıklayınca canlı sayfa açılır. Hepsi bir arada: [örnek galerisi](https://murmor1.github.io/secim-haritasi/ornekler/)
+
+<table>
+<tr>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/"><img src="ornekler/gorseller/ana-panel.webp" width="260" alt="Önizleme: Türkiye haritası, iller önde olan partinin renginde; yanda ülke geneli parti çubukları (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/">Ana panel</a></b><br>İl, seçim çevresi ve ilçe düzeyleri, iki çevre düzeni, ilçelere inme ve sayım benzetimi bir arada.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/tek-il.html"><img src="ornekler/gorseller/tek-il.webp" width="260" alt="Önizleme: İzmir’in ilçeleri haritada, Bornova seçili; yanda ilçenin parti çubukları (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/tek-il.html">Tek il seçim paneli</a></b><br>Bir il seçin: ilçeleri haritada ve tabloda, il toplamı yanda.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/gosterge.html"><img src="ornekler/gorseller/gosterge.webp" width="260" alt="Önizleme: İller katılım oranına göre açıktan koyuya mavi tonlarda (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/gosterge.html">Gösterge seçici</a></b><br>Haritanın neyi göstereceğini seçin: önde olan parti, katılım, açılan sandık ya da bir partinin oy oranı.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/yakin-yarislar.html"><img src="ornekler/gorseller/yakin-yarislar.webp" width="260" alt="Önizleme: Farkın 5 puandan az olduğu seçim çevreleri renkli ve çerçeveli, ötekiler soluk (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/yakin-yarislar.html">Yakın yarışlar</a></b><br>Puan farkı eşiğini kaydırın; farkın eşiğin altında kaldığı yerler öne çıkar.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/karsilastirma.html"><img src="ornekler/gorseller/karsilastirma.webp" width="260" alt="Önizleme: Önceki ve şimdiki seçimin haritaları yan yana; altta önde olanın değiştiği iller (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/karsilastirma.html">İki seçim karşılaştırması</a></b><br>Önceki ve şimdiki seçim yan yana; el değiştiren yerler ve bir partinin oy oranı değişimi.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/bolgeler.html"><img src="ornekler/gorseller/bolgeler.webp" width="260" alt="Önizleme: Yedi bölge önde olan partinin renginde; altta bölge karşılaştırma tablosu (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/bolgeler.html">Bölge özetleri</a></b><br>Yedi coğrafi bölgenin toplamları; bölgeye tıklayınca illeri.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/iki-aday.html"><img src="ornekler/gorseller/iki-aday.webp" width="260" alt="Önizleme: Üstte iki adayın ülke geneli çubuğu, altta iller iki renkli ölçekte (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/iki-aday.html">İki adaylı oylama</a></b><br>İki uydurma aday, ortası %50 olan renk ölçeği, en yakın ve en farklı yerler.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/yayin-ekrani.html"><img src="ornekler/gorseller/yayin-ekrani.webp" width="260" alt="Önizleme: Ege Bölgesi’nin illeri ve büyük yazıyla ilk üç parti (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/yayin-ekrani.html">Yayın ekranı</a></b><br>Büyük yazılı sunum: Türkiye geneli, bölgeler ve bölünen illerin çevreleri 8 saniyede bir değişir.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html"><img src="ornekler/gorseller/gomme-karti.webp" width="260" alt="Önizleme: İzmir’in küçük sonuç kartı ve yanında gömme kodu (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html">Habere gömülen küçük kart</a></b><br>Tek bir yerin sonucu, haber sayfasına konacak küçük kart ve hazır gömme kodu.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/milletvekili-dagilimi.html"><img src="ornekler/gorseller/milletvekili-dagilimi.webp" width="260" alt="Önizleme: 600 sandalyenin partilere dağılımı yarım dairede; yanda parti tablosu (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/milletvekili-dagilimi.html">Milletvekili dağılımı</a></b><br>Uydurma oylar eşik ve D’Hondt usulüyle sandalyeye dönüşür; her çevrenin hesabı adım adım görünür.</td>
+<td width="33%" valign="top"><a href="https://murmor1.github.io/secim-haritasi/ornekler/kutu-haritasi.html"><img src="ornekler/gorseller/kutu-haritasi.webp" width="260" alt="Önizleme: Türkiye, her milletvekili bir kare olacak biçimde 600 kareyle çizilmiş (uydurma örnek veri)."></a><br><b><a href="https://murmor1.github.io/secim-haritasi/ornekler/kutu-haritasi.html">Eşit alanlı kutu haritası</a></b><br>Her seçim çevresi milletvekili sayısı kadar kareyle çizilir; coğrafi haritayla birlikte de görülür.</td>
+<td width="33%"></td>
+</tr>
+</table>
+
+Örnekler yalnızca görüntüleme içindir; veri ve harita değiştirilemez. Her örnek sayfası çalışan kodunu altında gösterir. İndirilen kopyada `ornekler/index.html` dosyasına çift tıklayın.
+
+Sayfalara ilişkin ek ayrıntılar:
+
+- [Tek il seçim paneli](https://murmor1.github.io/secim-haritasi/ornekler/tek-il.html): il adreste seçilebilir: `tek-il.html#il=34`
+- [Yayın ekranı](https://murmor1.github.io/secim-haritasi/ornekler/yayin-ekrani.html): kendiliğinden ilerleyen tam ekran sunum
+- [Habere gömülen küçük kart](https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html): kod `<iframe>` olarak verilir. Yer adreste seçilir: `gomme-karti.html#il=35`, `#cevre=34-1`, `#ilce=35-bornova`; `&kart=1` yalnızca kartı gösterir
+- [Milletvekili dağılımı](https://murmor1.github.io/secim-haritasi/ornekler/milletvekili-dagilimi.html): 600 sandalye ve üç senaryo. Adreste seçilebilir: `milletvekili-dagilimi.html#senaryo=ittifak&cevre=35-1`
+- [Eşit alanlı kutu haritası](https://murmor1.github.io/secim-haritasi/ornekler/kutu-haritasi.html): birinde seçilen yer ötekinde de seçili görünür (kutu ve coğrafi harita)
+
 ## Çalıştırma
 
 Depoyu indirip `index.html` dosyasına çift tıklayın. Bir web sitesine koymak için klasörü olduğu gibi kopyalamak yeterlidir (alt klasörde de çalışır).
@@ -22,24 +59,7 @@ Depoyu indirip `index.html` dosyasına çift tıklayın. Bir web sitesine koymak
 
 **Kapsam dışı:** Panel milletvekili dağılımı hesaplamaz; çevrenin milletvekili sayısı yalnızca bilgi olarak yazar. Dağılım ayrı bir örnektedir: [Milletvekili dağılımı](#milletvekili-dağılımı-örneği-hakkında).
 
-## Örnekler
-
-Yalnızca görüntüleme içindir; veri ve harita değiştirilemez. Hepsi: [murmor1.github.io/secim-haritasi/ornekler](https://murmor1.github.io/secim-haritasi/ornekler/)
-
-- [Tek il seçim paneli](https://murmor1.github.io/secim-haritasi/ornekler/tek-il.html): bir ilin ilçeleri, il toplamı ve ilçe tablosu. İl adreste seçilebilir: `tek-il.html#il=34`
-- [Gösterge seçici](https://murmor1.github.io/secim-haritasi/ornekler/gosterge.html): önde olan parti, katılım, açılan sandık ya da bir partinin oy oranı
-- [Yakın yarışlar](https://murmor1.github.io/secim-haritasi/ornekler/yakin-yarislar.html): farkın seçilen eşiğin altında kaldığı yerler
-- [İki seçim karşılaştırması](https://murmor1.github.io/secim-haritasi/ornekler/karsilastirma.html): önceki ve şimdiki seçim yan yana, el değiştiren yerler, bir partinin oy oranı değişimi
-- [Bölge özetleri](https://murmor1.github.io/secim-haritasi/ornekler/bolgeler.html): yedi coğrafi bölgenin toplamları; bölgeye tıklayınca illeri
-- [İki adaylı oylama](https://murmor1.github.io/secim-haritasi/ornekler/iki-aday.html): ortası %50 olan iki yönlü renk ölçeği, en yakın ve en farklı yerler
-- [Yayın ekranı](https://murmor1.github.io/secim-haritasi/ornekler/yayin-ekrani.html): kendiliğinden ilerleyen, büyük yazılı tam ekran sunum
-- [Habere gömülen küçük kart](https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html): tek bir yerin kartı ve `<iframe>` kodu. Yer adreste seçilir: `gomme-karti.html#il=35`, `#cevre=34-1`, `#ilce=35-bornova`; `&kart=1` yalnızca kartı gösterir
-- [Milletvekili dağılımı](https://murmor1.github.io/secim-haritasi/ornekler/milletvekili-dagilimi.html): 600 sandalyenin yarım dairesi, üç senaryo ve her çevrenin D'Hondt tablosu. Adreste seçilebilir: `milletvekili-dagilimi.html#senaryo=ittifak&cevre=35-1`
-- [Eşit alanlı kutu haritası](https://murmor1.github.io/secim-haritasi/ornekler/kutu-haritasi.html): her milletvekili bir kare; coğrafi haritayla ortak seçim
-
-Her sayfa çalışan kodunu altında gösterir. İndirilen kopyada `ornekler/index.html` dosyasına çift tıklayın.
-
-### Milletvekili dağılımı örneği hakkında
+## Milletvekili dağılımı örneği hakkında
 
 Bu örnek yöntemi gösterir; **resmî hesap değildir**. Partiler, ittifaklar ve oylar uydurmadır. Kurallar 30.12.2026 tarihinde denetlendi; kullanmadan önce güncel metne bakın.
 
