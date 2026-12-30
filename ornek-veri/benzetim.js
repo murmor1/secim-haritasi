@@ -2,6 +2,8 @@
  * Canlı sayım benzetimi — uydurma veriyi sandıklar açılıyormuş gibi parça parça gösterir.
  * Panelin içine karışmaz: dışarıdaki bir sayfanın yapacağı gibi yalnızca SecimPaneli.yukle() çağırır.
  * Gerçek kullanımda bu dosya sayfadan çıkarılır.
+ *
+ * Sayım düğmeleri olmayan sayfada yalnızca SecimBenzetimi.kismi() verir (bkz. ornekler/gosterge.html).
  */
 (function () {
   'use strict';
@@ -37,6 +39,9 @@
       secmen: Math.round(s.secmen * f), acilanSandik: acilan, toplamSandik: s.toplamSandik
     };
   }
+
+  window.SecimBenzetimi = { kismi: kismi };
+  if (!baslat) return;
 
   function goster() {
     var t = adim / ADIM, ilce = {};
