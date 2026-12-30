@@ -4,11 +4,12 @@
  *   ornek-veri/ornek-secim.js      beş partili seçim (ana panel ve örnekler)
  *   ornek-veri/ornek-onceki.js     aynı partilerle bir önceki seçim (ornekler/karsilastirma.html)
  *   ornek-veri/ornek-iki-aday.js   iki adaylı oylama (ornekler/iki-aday.html)
+ *   ornek-veri/ornek-dagilim.js    oy oranları birbirinden uzak beş partili seçim (ornekler/milletvekili-dagilimi.html)
  *
  *   node araclar/ornek-uret.js [tohum]
  *
  * Partiler, oylar, seçmen ve sandık sayıları kurmacadır; hiçbir gerçek seçimin sonucu
- * kullanılmaz. Aynı tohum her zaman aynı dosyaları verir; öteki iki dosya tohum + 1 ve + 2 ile üretilir.
+ * kullanılmaz. Aynı tohum her zaman aynı dosyaları verir; öteki üç dosya tohum + 1, + 2 ve + 3 ile üretilir.
  */
 'use strict';
 const fs = require('fs');
@@ -122,9 +123,27 @@ ilceler.forEach((ilce) => {
   ikiAday[ilce.code] = birim(dagit(ADAYLAR, [Math.exp(egilim), 1], gecerli), gecerli, oyKullanan, s.secmen);
 });
 
+// ---- Milletvekili dağılımı için seçim: aynı partiler, oranları birbirinden uzak; Nefrit ülke genelinde %7'nin altında ----
+durum = TOHUM + 3;
+const BUYUKLUK = [1, 0.86, 0.56, 0.42, 0.175];
+const ITTIFAKLAR = [                       // bunlar da kurmacadır
+  { kod: 'BIR', ad: 'Birinci İttifak', partiler: ['OPL', 'NFR'] },
+  { kod: 'IKI', ad: 'İkinci İttifak', partiler: ['GRN', 'AMT'] }
+];
+const dagilimOdaklari = PARTILER.map(() =>
+  Array.from({ length: 5 }, () => ({ x: arasi(0, 5000), y: arasi(0, 2100), en: arasi(280, 620), guc: arasi(0.3, 1.1) })));
+const dagilimIlEtkisi = {}, dagilim = {};
+ilceler.forEach((ilce) => {
+  const s = sonuc[ilce.code];
+  dagilimIlEtkisi[ilce.il] = dagilimIlEtkisi[ilce.il] || PARTILER.map(() => normal() * 0.2);
+  const guc = PARTILER.map((p, i) => BUYUKLUK[i] * Math.exp(dagilimIlEtkisi[ilce.il][i] + normal() * 0.15 + dagilimOdaklari[i].reduce((t, n) =>
+    t + n.guc * Math.exp(-((ilce.label.x - n.x) ** 2 + (ilce.label.y - n.y) ** 2) / (2 * n.en ** 2)), 0)));
+  dagilim[ilce.code] = birim(dagit(PARTILER, guc, s.gecerli), s.gecerli, s.oyKullanan, s.secmen);
+});
+
 // ---- Yazma ----
-function yaz(dosya, ad, tohum, secim, secenekler, ilce) {
-  const veri = { secim: Object.assign(secim, { duzen: '2026', ornek: true }), partiler: secenekler, sonuclar: { ilce: '@' } };
+function yaz(dosya, ad, tohum, secim, secenekler, ilce, ek) {
+  const veri = Object.assign({ secim: Object.assign(secim, { duzen: '2026', ornek: true }), partiler: secenekler }, ek, { sonuclar: { ilce: '@' } });
   const govde = JSON.stringify(veri, null, 1).replace('"@"', () => '{\n' +
     Object.entries(ilce).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}');
   fs.writeFileSync(path.join(kok, 'ornek-veri', dosya),
@@ -140,3 +159,4 @@ function yaz(dosya, ad, tohum, secim, secenekler, ilce) {
 yaz('ornek-secim.js', 'ornek', TOHUM, { ad: 'Örnek Genel Seçim', tarih: '2030-01-06' }, PARTILER, sonuc);
 yaz('ornek-onceki.js', 'onceki', TOHUM + 1, { ad: 'Örnek Önceki Seçim', tarih: '2025-01-05' }, PARTILER, onceki);
 yaz('ornek-iki-aday.js', 'ikiAday', TOHUM + 2, { ad: 'Örnek İki Adaylı Oylama', tarih: '2030-01-20' }, ADAYLAR, ikiAday);
+yaz('ornek-dagilim.js', 'dagilim', TOHUM + 3, { ad: 'Örnek Genel Seçim (dağılım)', tarih: '2030-01-06' }, PARTILER, dagilim, { ittifaklar: ITTIFAKLAR });
