@@ -29,6 +29,11 @@ Yalnızca görüntüleme içindir; veri ve harita değiştirilemez. Hepsi: [murm
 - [Tek il seçim paneli](https://murmor1.github.io/secim-haritasi/ornekler/tek-il.html): bir ilin ilçeleri, il toplamı ve ilçe tablosu. İl adreste seçilebilir: `tek-il.html#il=34`
 - [Gösterge seçici](https://murmor1.github.io/secim-haritasi/ornekler/gosterge.html): önde olan parti, katılım, açılan sandık ya da bir partinin oy oranı
 - [Yakın yarışlar](https://murmor1.github.io/secim-haritasi/ornekler/yakin-yarislar.html): farkın seçilen eşiğin altında kaldığı yerler
+- [İki seçim karşılaştırması](https://murmor1.github.io/secim-haritasi/ornekler/karsilastirma.html): önceki ve şimdiki seçim yan yana, el değiştiren yerler, bir partinin oy oranı değişimi
+- [Bölge özetleri](https://murmor1.github.io/secim-haritasi/ornekler/bolgeler.html): yedi coğrafi bölgenin toplamları; bölgeye tıklayınca illeri
+- [İki adaylı oylama](https://murmor1.github.io/secim-haritasi/ornekler/iki-aday.html): ortası %50 olan iki yönlü renk ölçeği, en yakın ve en farklı yerler
+- [Yayın ekranı](https://murmor1.github.io/secim-haritasi/ornekler/yayin-ekrani.html): kendiliğinden ilerleyen, büyük yazılı tam ekran sunum
+- [Habere gömülen küçük kart](https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html): tek bir yerin kartı ve `<iframe>` kodu. Yer adreste seçilir: `gomme-karti.html#il=35`, `#cevre=34-1`, `#ilce=35-bornova`; `&kart=1` yalnızca kartı gösterir
 
 Her sayfa çalışan kodunu altında gösterir. İndirilen kopyada `ornekler/index.html` dosyasına çift tıklayın.
 
@@ -123,18 +128,25 @@ setInterval(function () {
 |---|---|
 | `index.html`, `panel.js`, `panel.css` | Panel |
 | `secim-ortak.js` | Panelin ve örneklerin ortak hesabı, sayı biçimleri ve harita ayarları |
-| `ornekler/` | Örnek sayfalar |
+| `ornekler/` | Örnek sayfalar; `gorseller/` galerinin önizleme resimleri |
 | `kutuphane/` | turkiye-haritasi 0.3.0 (yayımlanmamış `v0.3` dalı, kayıt `f84eeb9`); küçültülmüş hali de yanındadır |
 | `veri/` | Harita sınırları (değiştirilmemiş kopya) ve seçim çevreleri (`araclar/cevre-uret.js` üretir) |
 | `kaynak/` | Seçim çevrelerinin düzenlenebilir aslı |
-| `ornek-veri/` | Uydurma sonuçlar ve sayım benzetimi |
-| `araclar/` | `cevre-uret.js`, `ornek-uret.js`; `grup-uret.js` kütüphaneden kopyadır |
+| `ornek-veri/` | Uydurma sonuçlar ve sayım benzetimi ([açıklama](ornek-veri/OKUBENI.md)) |
+| `araclar/` | `cevre-uret.js`, `ornek-uret.js`, `onizleme-uret.py`; `grup-uret.js` kütüphaneden kopyadır |
 
 Üretilen dosyaları yenilemek için (yalnızca Node.js ister):
 
 ```
 node araclar/cevre-uret.js
-node araclar/ornek-uret.js        # sonuna sayı yazarsanız başka bir uydurma seçim üretir
+node araclar/ornek-uret.js        # sonuna sayı yazarsanız başka uydurma seçimler üretir
+```
+
+Galerinin önizleme resimleri (yalnızca bunun için Python, Playwright ve Chrome gerekir; sayfaları çalıştırmak için gerekmez):
+
+```
+pip install playwright
+python3 araclar/onizleme-uret.py
 ```
 
 ## Bilinen sınırlar

@@ -31,4 +31,6 @@ Ticari ya da kapalı kaynaklı dağıtımdan önce harita çizerinin koşulları
 
 ## Örnek sonuçlar
 
-`ornek-veri/ornek-secim.js` uydurmadır; hiçbir gerçek seçimin sonucunu içermez.
+`ornek-veri/` içindeki sonuç dosyaları uydurmadır; hiçbir gerçek seçimin sonucunu içermez.
+
+`ornekler/gorseller/` içindeki resimler, bu uydurma veriyi gösteren sayfaların ekran görüntüleridir. İçlerindeki harita çizimi için yukarıdaki harita verisi koşulları geçerlidir.
