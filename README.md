@@ -113,9 +113,9 @@ setInterval(function () {
 
 ## Seçim çevreleri
 
-Çevre listeleri ve milletvekili sayıları YSK kararlarından **elle aktarıldı**; kullanmadan önce resmî metinle karşılaştırın. Kaynaklar ve düzeltme yolu: [kaynak/OKUBENI.md](kaynak/OKUBENI.md).
+Çevre listeleri ve milletvekili sayıları YSK kararlarından aktarıldı ve 30.12.2026 tarihinde resmî metinle yeniden karşılaştırıldı. Resmî metin esastır; gerçek bir seçimde kullanmadan önce YSK'nın daha yeni bir kararı olup olmadığına bakın. Kaynaklar ve düzeltme yolu: [kaynak/OKUBENI.md](kaynak/OKUBENI.md).
 
-**Denetim:** 30.12.2026 tarihinde iki düzen de ayrı, ikinci bir kontrolde resmî PDF'lerden yeniden okunup karşılaştırıldı; fark bulunmadı. Ayrıntı ve kalan çekinceler: [kaynak/OKUBENI.md](kaynak/OKUBENI.md#denetim).
+**Denetim:** İki düzen de ayrı, ikinci bir kontrolde resmî PDF'lerden yeniden okunup karşılaştırıldı; fark bulunmadı. Ayrıntı ve kalan çekinceler: [kaynak/OKUBENI.md](kaynak/OKUBENI.md#denetim).
 
 ## Dosyalar
 

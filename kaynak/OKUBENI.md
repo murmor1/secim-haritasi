@@ -2,7 +2,7 @@
 
 `secim-cevreleri.json` seçim çevrelerinin düzenlenebilir aslıdır. `veri/secim-cevreleri-2023.js` ve `veri/secim-cevreleri-2026.js` bundan üretilir; o iki dosyayı elle değiştirmeyin.
 
-> **Uyarı:** İlçe listeleri ve milletvekili sayıları resmî belgelerin sayfa görüntülerinden **elle aktarıldı**. Kullanmadan önce resmî metinle karşılaştırın; fark varsa resmî metin esastır.
+> İlçe listeleri ve milletvekili sayıları YSK kararlarından aktarıldı ve 30.12.2026 tarihinde resmî metinle yeniden karşılaştırıldı (aşağıda). Fark görürseniz resmî metin esastır. Gerçek bir seçimde kullanmadan önce YSK'nın daha yeni bir kararı olup olmadığına bakın.
 
 ## Denetim
 

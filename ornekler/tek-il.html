@@ -145,7 +145,7 @@
       return {
         kod: i.kod,
         hucreler: [i.ad].concat(bolunen ? [bolge(i.kod)] : [],
-          [Ornek.parti(i.h.kazanan && i.h.partiler[0]), O.ondalik(i.h.fark), O.yuzde(i.h.katilim)])
+          [Ornek.parti(i.h.kazanan && i.h.partiler[0]), O.fark(i.h.fark), O.yuzde(i.h.katilim)])
       };
     }), bolunen ? 3 : 2);
     tablo.sec(secili);

@@ -192,7 +192,7 @@
     }).join(' · ');
     birimler.sort(function (a, b) { return (b.h ? b.h.fark : -1) - (a.h ? a.h.fark : -1); });
     tablo.yaz(['Birim', 'Önde', 'Fark'], birimler.map(function (b) {
-      return { kod: b.kod, hucreler: [b.ad, b.h ? Ornek.parti(b.h.kazanan && b.h.partiler[0]) : 'Henüz sonuç yok', b.h ? O.ondalik(b.h.fark) : ''] };
+      return { kod: b.kod, hucreler: [b.ad, b.h ? Ornek.parti(b.h.kazanan && b.h.partiler[0]) : 'Henüz sonuç yok', b.h ? O.fark(b.h.fark) : ''] };
     }), 2);
   }
 

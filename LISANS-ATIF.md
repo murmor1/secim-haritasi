@@ -4,7 +4,7 @@ Bu dosya yalnızca bilinen olguları sıralar; hukuki değerlendirme içermez.
 
 ## Kod
 
-`index.html`, `panel.js`, `panel.css`, `kutuphane/`, `araclar/` ve `ornek-veri/` içindeki kod MIT lisansı altındadır; bkz. [LICENSE](LICENSE).
+`index.html`, `panel.js`, `panel.css`, `secim-ortak.js`, `ornekler/`, `kutuphane/`, `araclar/` ve `ornek-veri/` içindeki kod MIT lisansı altındadır; bkz. [LICENSE](LICENSE).
 
 ## Harita verisi
 

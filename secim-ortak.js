@@ -3,7 +3,7 @@
  * kutuphane/turkiye-haritasi.js ve veri/ dosyalarından sonra eklenir.
  *
  *   var s = SecimOrtak.sonuclar(veri, '2026');
- *   s.hesapla('il', '35')      birimin sonucu; düzey: 'il' | 'cevre' | 'ilce' | 'ulke'. Oy yoksa null
+ *   s.hesapla('il', '35')      birimin sonucu; düzey: 'bolge' | 'il' | 'cevre' | 'ilce' | 'ulke'. Oy yoksa null
  *   s.ham('il', '35')          birimin toplanmış ham sayıları
  *   s.satirlar('il')           haritaya verilecek satırlar: { kod: { value: önde olan parti, fark: puan } }
  *   s.partiler                 Map: kod -> { kod, ad, renk }
@@ -24,6 +24,8 @@
     return n.toLocaleString('tr-TR', { minimumFractionDigits: hane, maximumFractionDigits: hane });
   }
   function yuzde(oran) { return '%' + ondalik(oran * 100); }
+  /** Puan farkı: 1 puanın altında iki hane, yoksa bir */
+  function fark(puan) { return ondalik(puan, puan < 1 ? 2 : 1); }
 
   function dugum(ad, metin, sinif) {
     var d = document.createElement(ad);
@@ -41,6 +43,7 @@
   function cevreSeviyesi(duzen) { return 'secim-cevreleri-' + duzen; }
 
   var iller = dizinle(HARITA.iller.items), ilceler = dizinle(HARITA.ilceler.items), cevreler = {}, ilceninCevresi = {};
+  var bolgeler = dizinle(HARITA.bolgeler ? HARITA.bolgeler.items : []);   // veri/bolgeler.js isteğe bağlıdır
   // Sayfaya yalnızca bir düzenin dosyası eklenmiş olabilir
   DUZENLER.filter(function (d) { return HARITA[cevreSeviyesi(d)]; }).forEach(function (d) {
     var items = HARITA[cevreSeviyesi(d)].items;
@@ -80,6 +83,7 @@
     if (s.il) t.il = new Map(Object.entries(s.il));
     else if (s.ilce) t.il = topla(t.ilce, ilKodu);
     else t.il = topla(new Map(Object.entries(s.cevre || {})), ilKodu);
+    t.bolge = topla(t.il, function (kod) { return (iller.get(kod) || {}).bolge; });
     t.ulke = topla(t.il, function () { return 'tr'; });
     return t;
   }
@@ -187,7 +191,7 @@
   // ---- Sonuç ayrıntısı ----------------------------------------------------------
   function ondeYazisi(h) {
     return !h ? 'Henüz sonuç yok.' : !h.kazanan ? 'İlk iki parti başa baş.'
-      : h.partiler[0].ad + ' ' + ondalik(h.fark) + ' puan önde.';
+      : h.partiler[0].ad + ' ' + fark(h.fark) + ' puan önde.';
   }
 
   /** Verilen <ul> için parti çubuklarını yazan işlevi döndürür: yaz(hesapla() sonucu) */
@@ -246,10 +250,10 @@
 
   global.SecimOrtak = {
     DUZENLER: DUZENLER,
-    DUZEY_ADI: { il: 'İl', cevre: 'Seçim çevresi', ilce: 'İlçe' },
+    DUZEY_ADI: { bolge: 'Bölge', il: 'İl', cevre: 'Seçim çevresi', ilce: 'İlçe' },
     ESIT: ESIT,
-    sayi: sayi, ondalik: ondalik, yuzde: yuzde, dugum: dugum, adaGore: adaGore,
-    iller: iller, ilceler: ilceler, cevreler: cevreler, cevreSeviyesi: cevreSeviyesi, cevreKodu: cevreKodu,
+    sayi: sayi, ondalik: ondalik, yuzde: yuzde, fark: fark, dugum: dugum, adaGore: adaGore,
+    bolgeler: bolgeler, iller: iller, ilceler: ilceler, cevreler: cevreler, cevreSeviyesi: cevreSeviyesi, cevreKodu: cevreKodu,
     sonuclar: sonuclar,
     partiKurali: partiKurali, haritaAyarlari: haritaAyarlari, ipucu: ipucu,
     ondeYazisi: ondeYazisi, partiListesi: partiListesi, sayilariYaz: sayilariYaz, basili: basili
