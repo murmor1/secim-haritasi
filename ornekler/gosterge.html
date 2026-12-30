@@ -114,29 +114,17 @@
   function gosterge() {
     if (durum.gosterge !== 'oy') return GOSTERGELER[durum.gosterge];
     var p = partiler.find(function (p) { return p.kod === durum.parti; });
-    return Object.assign({ ad: p.ad + ' oy oranı', renkler: [acikTon(p.renk), p.renk] }, GOSTERGELER.oy);
-  }
-
-  // Parti renginin beyaza yakın tonu
-  function acikTon(renk) {
-    return '#' + [1, 3, 5].map(function (i) {
-      return Math.round(255 - (255 - parseInt(renk.substr(i, 2), 16)) * 0.12).toString(16).padStart(2, '0');
-    }).join('');
+    return Object.assign({ ad: p.ad + ' oy oranı', renkler: [Ornek.tonu(p.renk, 0.12), p.renk] }, GOSTERGELER.oy);
   }
 
   // Sandıkların verilen oranı açıkken sonuçlar. Benzetimin o orana denk gelen anı aranır.
   function anSonuclari(oran) {
     var tam = veri.sonuclar.ilce, az = 0, cok = 1, ilce = tam;
-    function kismi(t) {
-      var s = {};
-      Object.keys(tam).forEach(function (kod) { s[kod] = SecimBenzetimi.kismi(kod, tam[kod], t); });
-      return s;
-    }
     function acilan(s) {
       return Object.values(s).reduce(function (a, i) { return [a[0] + i.acilanSandik, a[1] + i.toplamSandik]; }, [0, 0]);
     }
     for (var i = 0; oran < 1 && i < 25; i++) {
-      var orta = (az + cok) / 2, a = acilan(ilce = kismi(orta));
+      var orta = (az + cok) / 2, a = acilan(ilce = SecimBenzetimi.hepsi(tam, orta));
       if (a[0] / a[1] < oran) az = orta; else cok = orta;
     }
     return O.sonuclar(Object.assign({}, veri, { sonuclar: { ilce: ilce } }), '2026');

@@ -24,8 +24,10 @@
     return n.toLocaleString('tr-TR', { minimumFractionDigits: hane, maximumFractionDigits: hane });
   }
   function yuzde(oran) { return '%' + ondalik(oran * 100); }
-  /** Puan farkı: 1 puanın altında iki hane, yoksa bir */
-  function fark(puan) { return ondalik(puan, puan < 1 ? 2 : 1); }
+  /** Puan farkı: 1 puanın altında iki hane, yoksa bir. Sıfıra yuvarlanacak fark "<0,01" yazılır. */
+  function fark(puan) {
+    return puan > 0 && puan < 0.005 ? '<0,01' : ondalik(puan, puan < 1 ? 2 : 1);
+  }
 
   function dugum(ad, metin, sinif) {
     var d = document.createElement(ad);
@@ -44,7 +46,7 @@
 
   var iller = dizinle(HARITA.iller.items), ilceler = dizinle(HARITA.ilceler.items), cevreler = {}, ilceninCevresi = {};
   var bolgeler = dizinle(HARITA.bolgeler ? HARITA.bolgeler.items : []);   // veri/bolgeler.js isteğe bağlıdır
-  // Sayfaya yalnızca bir düzenin dosyası eklenmiş olabilir
+  // Sayfaya yalnızca bir düzenin dosyası eklenmiş ya da hiçbiri eklenmemiş olabilir
   DUZENLER.filter(function (d) { return HARITA[cevreSeviyesi(d)]; }).forEach(function (d) {
     var items = HARITA[cevreSeviyesi(d)].items;
     cevreler[d] = dizinle(items);
@@ -57,7 +59,7 @@
   function ilKodu(kod) { return kod.split('-')[0]; }
 
   /** İlçenin seçim çevresinin kodu; bölünmeyen ilde plaka */
-  function cevreKodu(duzen, ilce) { return ilceninCevresi[duzen].get(ilce) || ilKodu(ilce); }
+  function cevreKodu(duzen, ilce) { return (ilceninCevresi[duzen] && ilceninCevresi[duzen].get(ilce)) || ilKodu(ilce); }
 
   // ---- Hesap -----------------------------------------------------------------
   // Alt birimlerin sonuçlarını üst birimin koduna göre toplar

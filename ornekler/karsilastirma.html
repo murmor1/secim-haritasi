@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İki seçim karşılaştırması — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+</head>
+<body>
+  <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+
+  <header>
+    <div>
+      <h1>İki seçim karşılaştırması</h1>
+      <p class="soluk">El değiştiren yerler ve oy oranı değişimi; iki seçim de 2026 çevre düzeniyle</p>
+    </div>
+    <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+  </header>
+
+  <main class="ornek">
+    <div class="kontroller">
+      <div class="secici" id="gorunumler" role="group" aria-label="Görünüm">
+        <button type="button" data-gorunum="ikisi">Yan yana</button>
+        <button type="button" data-gorunum="onceki">Önceki</button>
+        <button type="button" data-gorunum="simdiki">Şimdiki</button>
+        <button type="button" data-gorunum="degisim">Değişim</button>
+      </div>
+      <div class="secici" id="duzeyler" role="group" aria-label="Harita düzeyi">
+        <button type="button" data-duzey="il">İl</button>
+        <button type="button" data-duzey="cevre">Seçim çevresi</button>
+        <button type="button" data-duzey="ilce">İlçe</button>
+      </div>
+      <label>Değişim ölçütü
+        <select id="olcut">
+          <option value="lider">El değiştirenler</option>
+          <option value="oran">Bir partinin oy oranı</option>
+        </select>
+      </label>
+      <label id="parti-kap">Parti <select id="parti"></select></label>
+    </div>
+    <section class="harita-alani" aria-label="Haritalar">
+      <div class="haritalar">
+        <div data-harita="onceki"><h2>Önceki seçim</h2><div id="harita-onceki" class="harita"></div></div>
+        <div data-harita="simdiki"><h2>Şimdiki seçim</h2><div id="harita-simdiki" class="harita"></div></div>
+        <div data-harita="degisim"><h2 id="degisim-ad"></h2><div id="harita-degisim" class="harita"></div></div>
+      </div>
+    </section>
+    <aside aria-label="Birim ayrıntısı">
+      <h2 id="birim-ad"></h2>
+      <p id="birim-alt" class="soluk"></p>
+      <p id="onde"></p>
+      <div id="onde-iki"></div>
+      <table id="kiyas" class="kiyas"></table>
+    </aside>
+    <section class="liste" aria-label="En büyük değişimler">
+      <div class="liste-ust"><h2 id="tablo-ad"></h2></div>
+      <div class="kaydir"><table id="tablo"></table></div>
+    </section>
+  </main>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>İki ayrı sonuç dosyası vardır: <code>SecimVerileri.onceki</code> ve <code>SecimVerileri.ornek</code>; ikisi de uydurmadır. Karşılaştırma aynı yerler arasında olsun diye
+      iki seçimin ilçe sonuçları da <b>2026 çevre düzenine</b> göre toplanır. Değişim, oy oranları arasındaki farktır (puan).</p>
+    <p>Sayfada üç harita nesnesi vardır; <code>onSelect</code> seçimi ötekilere <code>select()</code> ile aktarır. “El değiştirenler” <code>type: 'category'</code>,
+      oy oranı değişimi ortası sıfır olan basamaklı <code>type: 'scale'</code> kuralıyla boyanır. Lejanttaki aralıkların alt sınırı dahildir.</p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../ornek-veri/ornek-onceki.js"></script>
+  <script src="../ornek-veri/ornek-secim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, el = function (id) { return document.getElementById(id); };
+  var partiler = SecimVerileri.ornek.partiler;
+  var secimler = {                          // iki seçim de 2026 düzenine göre toplanır
+    onceki: O.sonuclar(SecimVerileri.onceki, '2026'),
+    simdiki: O.sonuclar(SecimVerileri.ornek, '2026')
+  };
+  var durum = { gorunum: 'ikisi', duzey: 'il', olcut: 'lider', parti: partiler[0].kod, secili: null };
+  var AZALIS = '#b2532d', ARTIS = '#2b6cb0';
+
+  // ---- Hesap ----
+  function oran(h, parti) { return h.partiler.find(function (p) { return p.kod === parti; }).oran * 100; }
+
+  function karsilastir(duzey, kod) {
+    var a = secimler.onceki.hesapla(duzey, kod), b = secimler.simdiki.hesapla(duzey, kod);
+    return {
+      onceki: a, simdiki: b,
+      degisti: a.kazanan !== b.kazanan,
+      degisim: function (parti) { return oran(b, parti) - oran(a, parti); }
+    };
+  }
+
+  // 1.234 -> "+1,2"; sıfıra yuvarlanan değişim işaretsiz yazılır
+  function isaretli(puan) {
+    var yazi = O.ondalik(Math.abs(puan));
+    return Number(puan.toFixed(1)) ? (puan > 0 ? '+' : '−') + yazi : yazi;
+  }
+  function lider(h) { return h.kazanan && h.partiler[0]; }
+
+  // ---- Haritalar ----
+  function ipucu(ad, kayit) {
+    var birim = Ornek.birimAdi(durum.duzey, kayit), k = karsilastir(durum.duzey, kayit.code);
+    if (ad !== 'degisim') return O.ipucu(birim, k[ad]);
+    if (durum.olcut === 'lider') {
+      return birim + '\nÖnceki: ' + O.ondeYazisi(k.onceki) + '\nŞimdiki: ' + O.ondeYazisi(k.simdiki);
+    }
+    return birim + '\n' + secimler.simdiki.partiler.get(durum.parti).ad + ': ' + O.yuzde(oran(k.onceki, durum.parti) / 100) + ' → ' +
+      O.yuzde(oran(k.simdiki, durum.parti) / 100) + ' (' + isaretli(k.degisim(durum.parti)) + ' puan)';
+  }
+
+  var haritalar = {};
+  ['onceki', 'simdiki', 'degisim'].forEach(function (ad) {
+    haritalar[ad] = TurkiyeHaritasi.create('#harita-' + ad, O.haritaAyarlari({
+      level: durum.duzey,
+      tooltip: function (kayit) { return ipucu(ad, kayit); },
+      onSelect: function (secilenler) { sec(secilenler.length ? secilenler[0].code : null); }
+    }));
+  });
+  var tablo = Ornek.tablo(el('tablo'), sec);
+
+  function gorunenler() { return durum.gorunum === 'ikisi' ? ['onceki', 'simdiki'] : [durum.gorunum]; }
+
+  // Seçim bütün haritalarda ortaktır
+  function sec(kod) {
+    if (kod === durum.secili) return;
+    durum.secili = kod;
+    gorunenler().forEach(function (ad) { haritalar[ad].select(kod); });
+    tablo.sec(kod);
+    ayrintiYaz();
+  }
+
+  function degisimCiz(birimler) {
+    var harita = haritalar.degisim, satirlar = {}, enCok = 0;
+    harita.reset();                          // önceki ölçütün çerçeveleri
+    if (durum.olcut === 'lider') {
+      birimler.forEach(function (b) { if (b.k.degisti) satirlar[b.kod] = b.k.simdiki.kazanan || O.ESIT; });
+      Ornek.oneCikar(harita, secimler.simdiki.partiler, durum.duzey, satirlar, 'Önde olan aynı');
+      return;
+    }
+    birimler.forEach(function (b) {
+      satirlar[b.kod] = b.k.degisim(durum.parti);
+      enCok = Math.max(enCok, Math.abs(satirlar[b.kod]));
+    });
+    harita.data(satirlar, Object.assign(Ornek.ikiYonluKural(0, enCok, AZALIS, ARTIS), {
+      level: Ornek.seviye(durum.duzey), title: 'Oy oranı değişimi (puan)',
+      format: function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + O.sayi(Math.abs(v)); }
+    }));
+  }
+
+  // ---- Yan panel ----
+  function ayrintiYaz() {
+    var kayit = durum.secili && haritalar[gorunenler()[0]].get(durum.secili);
+    var k = karsilastir(kayit ? durum.duzey : 'ulke', durum.secili);
+    el('birim-ad').textContent = kayit ? kayit.name : 'Türkiye geneli';
+    el('birim-alt').textContent = kayit ? Ornek.birimTuru(durum.duzey, kayit) : 'Haritadan ya da tablodan bir birim seçin.';
+    el('onde').textContent = k.degisti ? 'Önde olan değişti.' : 'Önde olan aynı.';
+    el('onde-iki').replaceChildren(O.dugum('p', 'Önceki: ' + O.ondeYazisi(k.onceki)), O.dugum('p', 'Şimdiki: ' + O.ondeYazisi(k.simdiki)));
+
+    function satir(hucreler, basmi) {
+      var tr = O.dugum('tr');
+      hucreler.forEach(function (h, i) { tr.appendChild(O.dugum(basmi ? 'th' : 'td', null, i ? 'sayi' : null)).append(h); });
+      return tr;
+    }
+    el('kiyas').replaceChildren.apply(el('kiyas'), [satir(['', 'Önceki', 'Şimdiki', 'Değişim'], true)].concat(
+      k.simdiki.partiler.map(function (p) {
+        return satir([Ornek.parti(p), O.yuzde(oran(k.onceki, p.kod) / 100), O.yuzde(p.oran), isaretli(k.degisim(p.kod))]);
+      }),
+      [satir(['Katılım', O.yuzde(k.onceki.katilim), O.yuzde(k.simdiki.katilim), isaretli((k.simdiki.katilim - k.onceki.katilim) * 100)]),
+        satir(['Geçerli oy', O.sayi(k.onceki.gecerli), O.sayi(k.simdiki.gecerli), ''])]));
+  }
+
+  // ---- Tablo: en büyük değişim üstte ----
+  function tabloYaz(birimler) {
+    var cogul = Ornek.COGUL[durum.duzey], parti = durum.parti;
+    function sirala(liste, deger) {
+      return liste.map(function (b) { return Object.assign({ d: deger(b) }, b); })
+        .sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
+    }
+    if (durum.olcut === 'lider') {
+      var degisen = sirala(birimler.filter(function (b) { return b.k.degisti; }), function (b) { return b.k.degisim(b.k.simdiki.partiler[0].kod); });
+      el('tablo-ad').textContent = birimler.length + ' ' + cogul + ' içinde önde olanın değiştiği ' + degisen.length + ' yer';
+      tablo.yaz(['Birim', 'Önceki', 'Şimdiki', 'Yeni önde olanın değişimi'], degisen.map(function (b) {
+        return { kod: b.kod, hucreler: [b.ad, Ornek.parti(lider(b.k.onceki)), Ornek.parti(lider(b.k.simdiki)), isaretli(b.d) + ' puan'] };
+      }), 3);
+    } else {
+      el('tablo-ad').textContent = secimler.simdiki.partiler.get(parti).ad + ': en çok değişen ' + cogul + ' üstte';
+      tablo.yaz(['Birim', 'Önceki', 'Şimdiki', 'Değişim (puan)'], sirala(birimler, function (b) { return b.k.degisim(parti); }).map(function (b) {
+        return { kod: b.kod, hucreler: [b.ad, O.yuzde(oran(b.k.onceki, parti) / 100), O.yuzde(oran(b.k.simdiki, parti) / 100), isaretli(b.d)] };
+      }), 1);
+    }
+    tablo.sec(durum.secili);
+  }
+
+  function yaz() {
+    O.basili(el('gorunumler'), 'gorunum', durum.gorunum);
+    O.basili(el('duzeyler'), 'duzey', durum.duzey);
+    el('parti-kap').hidden = durum.olcut !== 'oran';
+    el('degisim-ad').textContent = durum.olcut === 'lider' ? 'Önde olanın değiştiği yerler'
+      : secimler.simdiki.partiler.get(durum.parti).ad + ' oy oranı değişimi';
+    document.querySelectorAll('[data-harita]').forEach(function (d) { d.hidden = gorunenler().indexOf(d.dataset.harita) < 0; });
+    gorunenler().forEach(function (ad) { haritalar[ad].show({ level: Ornek.seviye(durum.duzey) }); });
+
+    var birimler = haritalar[gorunenler()[0]].get().sort(O.adaGore).map(function (k) {
+      return { kod: k.code, ad: Ornek.birimAdi(durum.duzey, k), k: karsilastir(durum.duzey, k.code) };
+    });
+    gorunenler().forEach(function (ad) {
+      if (ad === 'degisim') degisimCiz(birimler);
+      else haritalar[ad].data(secimler[ad].satirlar(durum.duzey), O.partiKurali(secimler[ad].partiler, Ornek.seviye(durum.duzey)));
+      haritalar[ad].select(durum.secili);
+    });
+    tabloYaz(birimler);
+    ayrintiYaz();
+  }
+
+  partiler.forEach(function (p) { el('parti').add(new Option(p.ad, p.kod)); });
+  ['olcut', 'parti'].forEach(function (ad) {
+    el(ad).value = durum[ad];
+    el(ad).addEventListener('change', function () { durum[ad] = this.value; yaz(); });
+  });
+  Ornek.dugmeler(el('gorunumler'), 'gorunum', function (g) { durum.gorunum = g; yaz(); });
+  Ornek.dugmeler(el('duzeyler'), 'duzey', function (d) { durum.duzey = d; durum.secili = null; yaz(); });
+  yaz();
+})();
+  </script>
+</body>
+</html>

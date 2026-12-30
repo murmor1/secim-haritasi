@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yayın ekranı — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+  <style>
+    .sahne { display: flex; flex-direction: column; min-height: 100vh; background: #fff; overflow: auto; }
+    .sahne .uyari { padding: .4rem 1.5rem; font-size: clamp(.9rem, 1.3vw, 1.4rem); }
+    .sahne-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1.5rem; padding: .7rem 2vw 0; }
+    .sahne-ust h1 { font-size: 1rem; color: var(--soluk); }
+    .sahne-govde { flex: 1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 3vw; align-items: center; padding: 1vh 2vw; }
+    .sahne-harita > div { max-width: calc((100vh - 17rem) * 2.265); margin: 0 auto; }
+    .ekran-alt { color: var(--soluk); font-size: clamp(1rem, min(1.5vw, 2.3vh), 1.8rem); }
+    .sahne h2 { margin: 0; font-size: clamp(1.8rem, min(3.6vw, 5.4vh), 4.4rem); line-height: 1.1; }
+    .sahne #onde { margin-top: 1.2vh; font-size: clamp(1.05rem, min(1.7vw, 2.6vh), 2.1rem); }
+    .sahne #partiler { font-size: clamp(1.05rem, min(1.7vw, 2.6vh), 2.1rem); margin-top: 1.5vh; }
+    .sahne #partiler li { grid-template-columns: 1fr auto 8.5em; padding: min(.4rem, .6vh) 0; }
+    .sahne #partiler .soluk { font-size: .7em; }
+    .sahne .ray { height: min(1.1vw, 1.7vh); min-height: .5rem; }
+    .sahne #sayilar { margin-top: 1vh; padding-top: 1vh; gap: min(.35rem, .4vh) 1rem; font-size: clamp(.95rem, min(1.25vw, 1.9vh), 1.6rem); }
+    .sahne-alt { padding: 0 2vw .7rem; }
+    .ilerleme { display: flex; gap: 4px; margin-bottom: .7rem; }
+    .ilerleme i { flex: 1; height: 6px; background: #dfe3e6; border-radius: 3px; overflow: hidden; }
+    .ilerleme b { display: block; height: 100%; width: 0; background: var(--vurgu); }
+    .sahne-alt .kontroller { gap: .5rem .7rem; }
+    #sayim-modu[aria-pressed="true"] { background: var(--vurgu); border-color: var(--vurgu); color: #fff; }
+    #sira { font-variant-numeric: tabular-nums; }
+    .kaynak { margin-top: .5rem; font-size: .75rem; color: var(--soluk); }
+    @media (prefers-reduced-motion: no-preference) { .ilerleme b { transition: width .2s linear; } }
+    @media (max-width: 900px) {
+      .sahne-govde { grid-template-columns: minmax(0, 1fr); align-content: start; }
+      .sahne-harita > div { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <section id="sahne" class="sahne" aria-label="Yayın ekranı">
+    <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+    <div class="sahne-ust">
+      <h1>Yayın ekranı</h1>
+      <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+    </div>
+    <div class="sahne-govde">
+      <div class="sahne-harita"><div id="harita" class="harita"></div></div>
+      <div class="sahne-sonuc">
+        <p id="ekran-alt" class="ekran-alt"></p>
+        <h2 id="ekran-ad"></h2>
+        <p id="onde"></p>
+        <ul id="partiler"></ul>
+        <dl id="sayilar"></dl>
+      </div>
+    </div>
+    <div class="sahne-alt">
+      <div id="ilerleme" class="ilerleme" aria-hidden="true"></div>
+      <div class="kontroller">
+        <button type="button" id="onceki">← Önceki</button>
+        <button type="button" id="duraklat">Duraklat</button>
+        <button type="button" id="sonraki">Sonraki →</button>
+        <button type="button" id="tam-ekran">Tam ekran</button>
+        <button type="button" id="sayim-modu" aria-pressed="false">Sayım modu</button>
+        <span id="sira" class="soluk"></span>
+      </div>
+      <p class="kaynak">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL) · Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">M. Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    </div>
+  </section>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>Ekranlar bir dizidir: Türkiye geneli, yedi bölge, sonra bölünen dört ilin (Ankara, Bursa, İstanbul, İzmir) 2026 düzenindeki seçim çevreleri. Her ekran
+      kütüphanenin <code>show()</code> çağrısıyla açılır: bölgede <code>bolge</code>, çevrede <code>grup</code> kapsamı. Ekran 8 saniyede bir değişir.</p>
+    <p>Klavye: boşluk duraklatır ya da sürdürür, sol ve sağ ok ekran değiştirir. Sistemde “hareketi azalt” açıksa geçiş ve ilerleme hareketleri kapanır, ekranlar yine değişir.
+      “Sayım modu”, ana paneldeki uydurma sayım benzetimini 90 saniyede oynatır. Tam ekranı desteklemeyen tarayıcıda o düğme görünmez.</p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/bolgeler.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../ornek-veri/ornek-secim.js"></script>
+  <script src="../ornek-veri/benzetim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, veri = SecimVerileri.ornek, sonuclar = O.sonuclar(veri, '2026');
+  var el = function (id) { return document.getElementById(id); };
+  var EKRAN_SURESI = 8000, SAYIM_SURESI = 90000, SAYIM_ARALIGI = 1000;   // ms
+
+  // ---- Ekranlar ----
+  var ekranlar = [{ ad: 'Türkiye geneli', alt: 'İllere göre', duzey: 'ulke', gorunum: { level: 'il' } }];
+  Array.from(O.bolgeler.values()).sort(O.adaGore).forEach(function (b) {
+    ekranlar.push({ ad: b.name, alt: 'Bölge', duzey: 'bolge', kod: b.code, gorunum: { level: 'il', bolge: b.code } });
+  });
+  Array.from(O.cevreler['2026'].values()).filter(function (c) { return Array.isArray(c.members); }).sort(O.adaGore).forEach(function (c) {
+    ekranlar.push({
+      ad: c.name, alt: 'Seçim çevresi · ' + c.milletvekili + ' milletvekili', duzey: 'cevre', kod: c.code,
+      gorunum: { level: 'ilce', grup: c.code, grupSeviyesi: Ornek.seviye('cevre') }
+    });
+  });
+
+  var sira = 0, gecen = 0, duraklatildi = false;   // gecen: ekranın gösterildiği süre
+  var sayimAni = null, sonrakiSayim = 0;           // sayım modu kapalıyken null; açıkken geçen süre
+
+  var harita = TurkiyeHaritasi.create('#harita', O.haritaAyarlari({
+    level: 'il',
+    selectable: false,
+    tooltip: function (kayit) { return O.ipucu(kayit.name, sonuclar.hesapla(kayit.level, kayit.code)); }
+  }));
+  var partileriYaz = O.partiListesi(el('partiler'));
+  var parcalar = ekranlar.map(function () { return el('ilerleme').appendChild(O.dugum('i')).appendChild(O.dugum('b')); });
+
+  function boya() {
+    ['il', 'ilce'].forEach(function (duzey) { harita.data(sonuclar.satirlar(duzey), O.partiKurali(sonuclar.partiler, duzey)); });
+  }
+
+  // ---- Ekranı yazma ----
+  function sonucYaz() {
+    var e = ekranlar[sira], h = sonuclar.hesapla(e.duzey, e.kod);
+    el('onde').textContent = O.ondeYazisi(h);
+    partileriYaz(h && Object.assign({}, h, { partiler: h.partiler.slice(0, 3), diger: 0 }));
+    O.sayilariYaz(el('sayilar'), h);
+  }
+
+  function ilerlemeYaz() {
+    parcalar.forEach(function (p, i) { p.style.width = (i < sira ? 100 : i > sira ? 0 : Math.min(100, gecen / EKRAN_SURESI * 100)) + '%'; });
+    el('sira').textContent = (sira + 1) + ' / ' + ekranlar.length +
+      (sayimAni === null ? '' : ' · Uydurma sayım benzetimi %' + Math.round(sayimAni / SAYIM_SURESI * 100));
+  }
+
+  function git(yeni) {
+    sira = (yeni + ekranlar.length) % ekranlar.length;
+    gecen = 0;
+    harita.show(ekranlar[sira].gorunum);
+    el('ekran-ad').textContent = ekranlar[sira].ad;
+    el('ekran-alt').textContent = ekranlar[sira].alt;
+    sonucYaz();
+    ilerlemeYaz();
+  }
+
+  // ---- Sayım modu ----
+  function sayimYaz() {
+    var ilce = sayimAni === null ? veri.sonuclar.ilce : SecimBenzetimi.hepsi(veri.sonuclar.ilce, sayimAni / SAYIM_SURESI);
+    sonuclar = O.sonuclar(Object.assign({}, veri, { sonuclar: { ilce: ilce } }), '2026');
+    boya();
+    sonucYaz();
+    el('sayim-modu').setAttribute('aria-pressed', sayimAni !== null);
+  }
+  function sayimiIlerlet(sure) {
+    sayimAni = Math.min(SAYIM_SURESI, sayimAni + sure);
+    if (sayimAni === SAYIM_SURESI) sayimAni = null;     // sayım bitti: tam sonuç
+    else if (sayimAni < sonrakiSayim) return;
+    sonrakiSayim = sayimAni + SAYIM_ARALIGI;
+    sayimYaz();
+  }
+
+  // ---- Zaman ----
+  var onceki = performance.now();
+  setInterval(function () {
+    var simdi = performance.now(), sure = simdi - onceki;
+    onceki = simdi;
+    if (duraklatildi || document.hidden) return;
+    gecen += sure;
+    if (sayimAni !== null) sayimiIlerlet(sure);
+    if (gecen >= EKRAN_SURESI) git(sira + 1);
+    else ilerlemeYaz();
+  }, 200);
+
+  function duraklat() {
+    duraklatildi = !duraklatildi;
+    el('duraklat').textContent = duraklatildi ? 'Devam et' : 'Duraklat';
+  }
+
+  // ---- Düğmeler ve klavye ----
+  el('onceki').addEventListener('click', function () { git(sira - 1); });
+  el('sonraki').addEventListener('click', function () { git(sira + 1); });
+  el('duraklat').addEventListener('click', duraklat);
+  el('sayim-modu').addEventListener('click', function () {
+    sayimAni = sayimAni === null ? 0 : null;
+    sonrakiSayim = SAYIM_ARALIGI;
+    sayimYaz();
+    ilerlemeYaz();
+  });
+  el('tam-ekran').hidden = !document.fullscreenEnabled;
+  el('tam-ekran').addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else el('sahne').requestFullscreen().catch(function () {});   // izin verilmezse sayfa olduğu gibi kalır
+  });
+  document.addEventListener('fullscreenchange', function () {
+    el('tam-ekran').textContent = document.fullscreenElement ? 'Tam ekrandan çık' : 'Tam ekran';
+  });
+  // Fareyle basılan düğmede odak kalmasın; yoksa boşluk tuşu o düğmeye yeniden basar
+  document.querySelector('.sahne-alt').addEventListener('click', function (e) {
+    if (e.detail && e.target.blur) e.target.blur();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest('pre')) return;
+    if (e.key === 'ArrowRight') git(sira + 1);
+    else if (e.key === 'ArrowLeft') git(sira - 1);
+    else if (e.key === ' ' && !e.target.closest('button, a')) { if (!e.repeat) duraklat(); }
+    else return;
+    e.preventDefault();
+  });
+
+  boya();
+  git(0);
+})();
+  </script>
+</body>
+</html>

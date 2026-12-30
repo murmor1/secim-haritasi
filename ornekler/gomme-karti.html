@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habere gömülen küçük kart — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+  <script>if (/[#&]kart=1\b/.test(location.hash)) document.documentElement.className = 'yalniz-kart';</script>
+  <style>
+    html:not(.yalniz-kart) .kart, .yalniz-kart body > :not(.kart) { display: none; }
+    .yalniz-kart body { overflow: hidden; }
+    .deneme { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin-top: 1.2rem; }
+    .deneme section { min-width: 0; max-width: 100%; }
+    .deneme section:last-child { flex: 1 1 22rem; }
+    .deneme h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+    .deneme p { margin-top: .6rem; max-width: 60ch; }
+    #onizleme { display: block; max-width: 100%; border: 1px solid #b4bac0; }
+    #gomme { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+    .kart { display: grid; grid-template: "uyari" auto "bas" auto "harita" 1fr "sonuc" auto "kaynak" auto / minmax(0, 1fr); gap: .3rem 1rem; height: 100vh; min-height: 360px; padding-bottom: .4rem; font-size: .8125rem; line-height: 1.3; }
+    .kart > :not(.kart-uyari) { margin: 0 .75rem; }
+    .kart-uyari { grid-area: uyari; padding: .15rem .75rem; background: #ffe9a8; border-bottom: 1px solid #d9b84a; font-size: .75rem; text-align: center; }
+    .kart-bas { grid-area: bas; }
+    .kart h2 { margin: 0; font-size: 1.1rem; }
+    .kart .soluk { font-size: .75rem; }
+    .kart-harita { grid-area: harita; align-self: center; pointer-events: none; }
+    .kart #harita { max-width: calc(var(--boy, 8rem) * var(--oran, 2)); margin: 0 auto; }
+    .kart-sonuc { grid-area: sonuc; }
+    .kart #onde { margin: 0; }
+    .kart #partiler { margin: .1rem 0; }
+    .kart #partiler li { grid-template-columns: 1fr auto; padding: .12rem 0; }
+    .kart #partiler .soluk { display: none; }
+    .kart .ray { height: .35rem; margin-top: .1rem; }
+    .kaynak { grid-area: kaynak; font-size: .625rem; color: var(--soluk); }
+    @media (min-width: 440px) {
+      .kart { grid-template: "uyari uyari" auto "bas bas" auto "harita sonuc" 1fr "kaynak kaynak" auto / minmax(0, 1fr) minmax(0, 1fr); --boy: 12rem; gap: .5rem 0; }
+      .kart-sonuc { align-self: center; }
+      .kart h2 { font-size: 1.3rem; }
+      .kart #partiler li { padding: .3rem 0; }
+      .kart .ray { height: .5rem; }
+    }
+  </style>
+</head>
+<body>
+  <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+
+  <header>
+    <div>
+      <h1>Habere gömülen küçük kart</h1>
+      <p class="soluk">Tek bir yerin sonucu; <code>&lt;iframe&gt;</code> ile haber sayfasına konur</p>
+    </div>
+    <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+  </header>
+
+  <article id="kart" class="kart" aria-label="Sonuç kartı">
+    <p class="kart-uyari"><b>Örnek veri</b> — gerçek sonuç değildir</p>
+    <div class="kart-bas">
+      <h2 id="kart-ad"></h2>
+      <p id="kart-alt" class="soluk"></p>
+    </div>
+    <div class="kart-harita"><div id="harita" role="img"></div></div>
+    <div class="kart-sonuc">
+      <p id="onde"></p>
+      <ul id="partiler"></ul>
+      <p id="sandik" class="soluk"></p>
+    </div>
+    <p class="kaynak">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları (ODbL) ·
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg" target="_blank" rel="noopener">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+  </article>
+
+  <main class="galeri">
+    <div class="kontroller">
+      <label>Yer <select id="yer"></select></label>
+      <div class="secici" id="boylar" role="group" aria-label="Kart genişliği">
+        <span>Genişlik</span>
+        <button type="button" data-boy="320">320</button>
+        <button type="button" data-boy="480">480</button>
+      </div>
+    </div>
+    <div class="deneme">
+      <section aria-label="Kartın önizlemesi">
+        <h2>Önizleme</h2>
+        <iframe id="onizleme" height="360" title="Kartın önizlemesi"></iframe>
+      </section>
+      <section aria-label="Gömme kodu">
+        <h2>Gömme kodu</h2>
+        <pre id="gomme" tabindex="0" aria-label="Gömme kodu"></pre>
+        <p><button type="button" id="kopyala">Kopyala</button> <span id="kopya-durum" class="soluk" role="status"></span></p>
+        <p class="soluk">Bu kodu haber sayfasının HTML’ine koyun. Kart uydurma örnek veri gösterir; gerçek sonuç için depoyu kendi verinizle yayımlayın.</p>
+      </section>
+    </div>
+  </main>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>Önizleme, bu sayfanın kendisidir: adreste <code>&amp;kart=1</code> varsa yalnızca kart görünür. Yer adresten okunur: <code>#il=35</code>,
+      <code>#cevre=34-1</code> ya da <code>#ilce=35-bornova</code>; geçersizse İzmir gösterilir. Kart 320×360 ve 480×360 piksel için düzenlenmiştir.</p>
+    <p>Haritada il, bölgesinin illeri arasında; ilçe ve seçim çevresi, ilinin ilçeleri arasında gösterilir (<code>bolge</code> ve <code>il</code> kapsamı).
+      Kart haritası tıklanmaz; karttaki kaynak bağlantıları yeni sekmede açılır, kartın konduğu sayfa yerinde kalır. Seçim çevreleri 2026 düzenindendir.</p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../ornek-veri/ornek-secim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, sonuclar = O.sonuclar(SecimVerileri.ornek, '2026');
+  var el = function (id) { return document.getElementById(id); };
+  var YAYIN = 'https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html';
+  var BIRIMLER = { il: O.iller, cevre: O.cevreler['2026'], ilce: O.ilceler };
+  var HAZIR = ['il=35', 'il=6', 'il=61', 'il=69', 'cevre=34-1', 'cevre=6-3', 'ilce=35-bornova', 'ilce=6-cankaya', 'ilce=48-bodrum'];
+  var genislik = 320;
+
+  // Adres: #il=35, #cevre=34-1, #ilce=35-bornova; kart=1 yalnızca kartı gösterir
+  function adres() {
+    var p = new URLSearchParams(location.hash.slice(1));
+    var duzey = Object.keys(BIRIMLER).find(function (d) { return BIRIMLER[d].has(p.get(d)); }) || 'il';
+    var kod = BIRIMLER[duzey].has(p.get(duzey)) ? p.get(duzey) : '35';
+    return { duzey: duzey, kod: kod, yalnizKart: p.get('kart') === '1', yazi: duzey + '=' + kod };
+  }
+
+  // ---- Kart ----
+  var partileriYaz = O.partiListesi(el('partiler'));
+
+  function kartYaz(yer) {
+    var birim = BIRIMLER[yer.duzey].get(yer.kod), h = sonuclar.hesapla(yer.duzey, yer.kod);
+    var bolunmeyen = yer.duzey === 'cevre' && !Array.isArray(birim.members);   // çevre ilin tamamı
+    var ilde = yer.duzey === 'il' || bolunmeyen;
+    var uyeler = yer.duzey === 'cevre' && !bolunmeyen ? birim.members : [yer.kod];
+    var satirlar = {};
+    uyeler.forEach(function (kod) { satirlar[kod] = h.kazanan || O.ESIT; });
+
+    el('kart-ad').textContent = birim.name;
+    el('kart-alt').textContent = Ornek.birimTuru(yer.duzey, birim);
+    el('onde').textContent = O.ondeYazisi(h);
+    partileriYaz(Object.assign({}, h, { partiler: h.partiler.slice(0, 3), diger: 0 }));
+    el('sandik').textContent = 'Açılan sandık ' + O.yuzde(h.sandikOrani) + ' · Katılım ' + O.yuzde(h.katilim);
+
+    var kural = O.partiKurali(sonuclar.partiler, ilde ? 'il' : 'ilce');
+    kural.noDataPattern = null;                // birimin çevresi düz gri
+    kural.noDataColor = '#dfe3e6';
+    var harita = TurkiyeHaritasi.create('#harita', O.haritaAyarlari({
+      level: ilde ? 'il' : 'ilce',
+      il: ilde ? null : birim.il,
+      bolge: ilde ? O.iller.get(yer.kod).bolge : null,
+      labels: false, legend: false, selectable: false, hoverColor: false,
+      values: satirlar, rule: kural
+    }));
+    // Haritanın boyu sabit kalsın diye genişliği en-boy oranından bulunur (bkz. sayfanın stili)
+    var kutu = harita.svg.viewBox.baseVal;
+    el('harita').style.setProperty('--oran', kutu.width / kutu.height);
+    el('harita').setAttribute('aria-label', birim.name + ', ' + (ilde ? 'bölgesindeki iller' : 'ilinin ilçeleri') + ' arasında');
+  }
+
+  // ---- Önizleme ve gömme kodu ----
+  function yerAdi(yazi) {
+    var p = yazi.split('='), birim = BIRIMLER[p[0]].get(p[1]);
+    return Ornek.birimAdi(p[0], birim) + ' — ' + O.DUZEY_ADI[p[0]].toLocaleLowerCase('tr');
+  }
+
+  function onizlemeYaz(yer) {
+    var kart = '#' + yer.yazi + '&kart=1';
+    if (!Array.from(el('yer').options).some(function (o) { return o.value === yer.yazi; })) el('yer').add(new Option(yerAdi(yer.yazi), yer.yazi));
+    el('yer').value = yer.yazi;
+    O.basili(el('boylar'), 'boy', String(genislik));
+    el('onizleme').width = genislik;
+    if (!el('onizleme').src) el('onizleme').src = location.pathname + kart;
+    else el('onizleme').contentWindow.location.replace(location.href.split('#')[0] + kart);   // tarayıcı geçmişine kayıt eklemez
+    // Sayfa dosyadan açıldıysa kodda yayındaki adres durur
+    var kok = /^http/.test(location.protocol) ? location.href.split('#')[0] : YAYIN;
+    el('gomme').textContent = '<iframe src="' + kok + '#' + yer.yazi + '&amp;kart=1"\n  width="' + genislik + '" height="360" style="border:0" loading="lazy"\n  title="Örnek seçim sonucu: ' +
+      BIRIMLER[yer.duzey].get(yer.kod).name + '"></iframe>';
+    el('kopya-durum').textContent = '';
+  }
+
+  // Pano kullanılamıyorsa metin seçili bırakılır
+  function kopyala() {
+    function secili() {
+      getSelection().selectAllChildren(el('gomme'));
+      el('kopya-durum').textContent = 'Kod seçildi; Ctrl+C ile kopyalayın.';
+    }
+    if (!navigator.clipboard) { secili(); return; }
+    navigator.clipboard.writeText(el('gomme').textContent).then(function () { el('kopya-durum').textContent = 'Kopyalandı.'; }, secili);
+  }
+
+  function yaz() {
+    var yer = adres();
+    document.documentElement.classList.toggle('yalniz-kart', yer.yalnizKart);
+    if (yer.yalnizKart) kartYaz(yer); else onizlemeYaz(yer);
+  }
+
+  HAZIR.forEach(function (yazi) { el('yer').add(new Option(yerAdi(yazi), yazi)); });
+  el('yer').addEventListener('change', function () { location.hash = this.value; });
+  Ornek.dugmeler(el('boylar'), 'boy', function (b) { genislik = Number(b); onizlemeYaz(adres()); });
+  el('kopyala').addEventListener('click', kopyala);
+  addEventListener('hashchange', yaz);
+  yaz();
+})();
+  </script>
+</body>
+</html>

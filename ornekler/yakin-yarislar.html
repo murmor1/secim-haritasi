@@ -55,8 +55,8 @@
   <section class="nasil">
     <h2>Bu örnek nasıl yapıldı</h2>
     <p>Fark, birinci ile ikinci partinin oy farkının geçerli oya bölümüdür (<code>oylar</code>, <code>gecerli</code>). İl ve seçim çevresi sonuçları ilçelerden toplanır;
-      çevreler 2026 düzenine göredir. Kütüphanenin <code>data()</code> kuralında eşiğin üstünde kalanlar ayrı bir kategoridir (<code>uzak</code>, soluk renk);
-      yakın yarışların çerçevesi <code>set()</code> ile verilir. Tablo ve harita aynı seçimi <code>select()</code> ile paylaşır.</p>
+      çevreler 2026 düzenine göredir. Kütüphanenin <code>data()</code> kuralında eşiğin üstünde kalanlar ayrı bir kategoridir (soluk renk);
+      yakın yarışların çerçevesi <code>set()</code> ile verilir (<code>ornek.js</code> içindeki <code>oneCikar()</code>). Tablo ve harita aynı seçimi <code>select()</code> ile paylaşır.</p>
     <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
     <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
   </section>
@@ -99,16 +99,6 @@
   var tablo = Ornek.tablo(el('tablo'), function (kod) { harita.select(kod); });
   var partileriYaz = O.partiListesi(el('partiler'));
 
-  // Ana paneldeki parti kuralı; koyuluk yok, "uzak" kategorisi var
-  function kural() {
-    var k = O.partiKurali(sonuclar.partiler, Ornek.seviye(duzey)), partiAdi = k.format;
-    k.colors.uzak = '#e9ecee';
-    k.format = function (kod) { return kod === 'uzak' ? 'Eşikten uzak' : partiAdi(kod); };
-    k.intensity = null;
-    k.flash = false;
-    return k;
-  }
-
   function ayrintiYaz() {
     var h = sonuclar.hesapla(secili ? duzey : 'ulke', secili), kayit = secili && harita.get(secili);
     el('birim-ad').textContent = kayit ? kayit.name : 'Türkiye geneli';
@@ -122,13 +112,8 @@
   function esikYaz() {
     var esik = Number(el('esik').value), satirlar = {};
     var yakinlar = birimler.filter(function (b) { return b.h.fark < esik; });
-    birimler.forEach(function (b) { satirlar[b.kod] = 'uzak'; });
     yakinlar.forEach(function (b) { satirlar[b.kod] = b.h.kazanan || O.ESIT; });
-    harita.data(satirlar, kural());
-    harita.set(birimler.map(function (b) {
-      var yakin = satirlar[b.kod] !== 'uzak';
-      return { code: b.kod, bordercolor: yakin ? '#1b1f23' : '#fff', borderwidth: !yakin ? 0.4 : duzey === 'ilce' ? 1.4 : 2.4 };
-    }));
+    Ornek.oneCikar(harita, sonuclar.partiler, duzey, satirlar, 'Eşikten uzak');
 
     el('esik-yazi').textContent = O.ondalik(esik) + ' puan';
     el('sayac').textContent = TOPLAM[duzey] + ' ' + Ornek.iyelik(yakinlar.length);
