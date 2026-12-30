@@ -4,11 +4,11 @@ Bu dosya yalnızca bilinen olguları sıralar; hukuki değerlendirme içermez.
 
 ## Kod
 
-`index.html`, `panel.js`, `panel.css`, `secim-ortak.js`, `ornekler/`, `kutuphane/`, `araclar/` ve `ornek-veri/` içindeki kod MIT lisansı altındadır; bkz. [LICENSE](LICENSE).
+`index.html`, `panel.js`, `panel.css`, `secim-ortak.js`, `secim-dagitim.js`, `ornekler/`, `kutuphane/`, `araclar/` ve `ornek-veri/` içindeki kod MIT lisansı altındadır; bkz. [LICENSE](LICENSE).
 
 ## Harita verisi
 
-`veri/` altındaki sınırlar MIT kapsamında **değildir**; MIT lisansı bu veriyi kapsamaz ve yeniden lisanslamaz. Seçim çevresi dosyalarındaki sınırlar da aynı veriden, ilçeler birleştirilerek üretilmiştir.
+`veri/` altındaki sınırlar MIT kapsamında **değildir**; MIT lisansı bu veriyi kapsamaz ve yeniden lisanslamaz. Seçim çevresi dosyalarındaki sınırlar da aynı veriden, ilçeler birleştirilerek üretilmiştir. Kutu haritasının yerleşimi (`veri/kutu-yerlesim.js`) de bu sınırlardan hesaplanmıştır.
 
 - Dosya: “Map of the administrative divisions of Turkey.svg”, Wikimedia Commons
 - Çizen: Maximilian Dörrbecker (Chumwa)

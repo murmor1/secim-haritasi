@@ -20,7 +20,7 @@ Depoyu indirip `index.html` dosyasına çift tıklayın. Bir web sitesine koymak
 - **Çevre düzeni:** 2023 (YSK Karar 71) ve 2026 (YSK Karar 2026/109). Düzen değişince aynı ilçe sonuçları yeni çevrelere göre yeniden toplanır; milletvekili sayıları da değişir.
 - **Sayım benzetimi:** Uydurma veriyi sandıklar açılıyormuş gibi yaklaşık 30 saniyede gösterir.
 
-**Kapsam dışı:** Milletvekili dağılımı hesaplanmaz (D'Hondt, baraj, ittifak yok). Çevrenin milletvekili sayısı yalnızca bilgi olarak yazar.
+**Kapsam dışı:** Panel milletvekili dağılımı hesaplamaz; çevrenin milletvekili sayısı yalnızca bilgi olarak yazar. Dağılım ayrı bir örnektedir: [Milletvekili dağılımı](#milletvekili-dağılımı-örneği-hakkında).
 
 ## Örnekler
 
@@ -34,8 +34,20 @@ Yalnızca görüntüleme içindir; veri ve harita değiştirilemez. Hepsi: [murm
 - [İki adaylı oylama](https://murmor1.github.io/secim-haritasi/ornekler/iki-aday.html): ortası %50 olan iki yönlü renk ölçeği, en yakın ve en farklı yerler
 - [Yayın ekranı](https://murmor1.github.io/secim-haritasi/ornekler/yayin-ekrani.html): kendiliğinden ilerleyen, büyük yazılı tam ekran sunum
 - [Habere gömülen küçük kart](https://murmor1.github.io/secim-haritasi/ornekler/gomme-karti.html): tek bir yerin kartı ve `<iframe>` kodu. Yer adreste seçilir: `gomme-karti.html#il=35`, `#cevre=34-1`, `#ilce=35-bornova`; `&kart=1` yalnızca kartı gösterir
+- [Milletvekili dağılımı](https://murmor1.github.io/secim-haritasi/ornekler/milletvekili-dagilimi.html): 600 sandalyenin yarım dairesi, üç senaryo ve her çevrenin D'Hondt tablosu. Adreste seçilebilir: `milletvekili-dagilimi.html#senaryo=ittifak&cevre=35-1`
+- [Eşit alanlı kutu haritası](https://murmor1.github.io/secim-haritasi/ornekler/kutu-haritasi.html): her milletvekili bir kare; coğrafi haritayla ortak seçim
 
 Her sayfa çalışan kodunu altında gösterir. İndirilen kopyada `ornekler/index.html` dosyasına çift tıklayın.
+
+### Milletvekili dağılımı örneği hakkında
+
+Bu örnek yöntemi gösterir; **resmî hesap değildir**. Partiler, ittifaklar ve oylar uydurmadır. Kurallar 30.12.2026 tarihinde denetlendi; kullanmadan önce güncel metne bakın.
+
+- **Eşik:** Ülkedeki geçerli oyların %7'sinden fazlası gerekir; ittifak partilerinde ittifakın toplamına bakılır ([2839 sayılı Kanun](https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&MevzuatNo=2839&MevzuatTertip=5) m.33).
+- **Dağıtım:** Her çevrede partilerin kendi oylarına D'Hondt usulü uygulanır; ittifak blok sayılmaz (2839 m.34; [7393 sayılı Kanun](https://www.resmigazete.gov.tr/eskiler/2022/04/20220406-1.htm)).
+- **2018–2022 kuralı** ayrı bir senaryodur: eşik %10, sandalyeler önce ittifaka, sonra partilerine ([7102 sayılı Kanun](https://www.resmigazete.gov.tr/eskiler/2018/03/20180316-28.htm)).
+- **Sadeleştirmeler:** Yurt dışı ve gümrük oyu, bağımsız aday ve ittifakın ortak oyları yoktur. Son sandalyede eşitlik olursa kanunun istediği kura yerine toplam oyu çok olan, o da eşitse parti sırasında önce gelen alır; sayfa bunun kullanılıp kullanılmadığını yazar.
+- **Sınama:** `node araclar/dagitim-test.js`, hesabı [YSK'nın 136 sayılı Genelgesindeki](https://www.ysk.gov.tr/doc/karar/dosya/82583/2023-224.pdf) örneklerle karşılaştırır (dağıtım: Örnek 4 ve 5; eşik: Örnek 3, yüzdelerden kurulan oylarla).
 
 ## Kendi verinizi gösterme
 
@@ -128,17 +140,19 @@ setInterval(function () {
 |---|---|
 | `index.html`, `panel.js`, `panel.css` | Panel |
 | `secim-ortak.js` | Panelin ve örneklerin ortak hesabı, sayı biçimleri ve harita ayarları |
+| `secim-dagitim.js` | Eşik ve D'Hondt hesabı; yalnızca örnekler kullanır |
 | `ornekler/` | Örnek sayfalar; `gorseller/` galerinin önizleme resimleri |
 | `kutuphane/` | turkiye-haritasi 0.3.0 (yayımlanmamış `v0.3` dalı, kayıt `f84eeb9`); küçültülmüş hali de yanındadır |
-| `veri/` | Harita sınırları (değiştirilmemiş kopya) ve seçim çevreleri (`araclar/cevre-uret.js` üretir) |
+| `veri/` | Harita sınırları (değiştirilmemiş kopya), seçim çevreleri (`araclar/cevre-uret.js` üretir) ve kutu haritasının yerleşimi (`araclar/kutu-yerlesim.js` üretir) |
 | `kaynak/` | Seçim çevrelerinin düzenlenebilir aslı |
 | `ornek-veri/` | Uydurma sonuçlar ve sayım benzetimi ([açıklama](ornek-veri/OKUBENI.md)) |
-| `araclar/` | `cevre-uret.js`, `ornek-uret.js`, `onizleme-uret.py`; `grup-uret.js` kütüphaneden kopyadır |
+| `araclar/` | `cevre-uret.js`, `kutu-yerlesim.js`, `ornek-uret.js`, `onizleme-uret.py`, `dagitim-test.js`; `grup-uret.js` kütüphaneden kopyadır |
 
 Üretilen dosyaları yenilemek için (yalnızca Node.js ister):
 
 ```
 node araclar/cevre-uret.js
+node araclar/kutu-yerlesim.js     # seçim çevreleri değişirse
 node araclar/ornek-uret.js        # sonuna sayı yazarsanız başka uydurma seçimler üretir
 ```
 

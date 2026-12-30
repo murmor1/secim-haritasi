@@ -2,12 +2,12 @@
 """Galerideki önizleme resimlerini üretir -> ornekler/gorseller/*.webp
 
   pip install playwright
-  python3 araclar/onizleme-uret.py [chrome-yolu]
+  python3 araclar/onizleme-uret.py [chrome-yolu] [ad ...]
 
 Her sayfayı ekransız Chrome'da aynı boyda açar, aşağıdaki durumuna getirir, harita ve panel
 bölümünün resmini çeker. Resmin üstüne "Örnek veri" şeridi eklenir: resim sayfadan ayrı
 paylaşılsa da uydurma veri gösterdiği anlaşılır.
-chrome-yolu verilmezse bilgisayarda kurulu Chrome kullanılır.
+chrome-yolu verilmezse bilgisayarda kurulu Chrome kullanılır. Ad verilirse yalnızca o resimler üretilir.
 """
 import base64
 import sys
@@ -30,6 +30,8 @@ SAYFALAR = {
     'iki-aday': ('ornekler/iki-aday.html', 'main', 1200, 900, []),
     'yayin-ekrani': ('ornekler/yayin-ekrani.html', '.sahne-govde', 1200, 790, ['#duraklat'] + ['#sonraki'] * 3),
     'gomme-karti': ('ornekler/gomme-karti.html', 'main', 860, 900, []),
+    'milletvekili-dagilimi': ('ornekler/milletvekili-dagilimi.html', 'main', 1200, 900, []),
+    'kutu-haritasi': ('ornekler/kutu-haritasi.html', 'main', 1200, 900, []),
 }
 
 # Şeridi ve sayfa resmini tuvalde birleştirip WebP yapar
@@ -54,11 +56,14 @@ BIRLESTIR = '''async ({ resim, en, boy, serit, kalite }) => {
 
 def main():
     HEDEF.mkdir(exist_ok=True)
-    secenek = {'executable_path': sys.argv[1]} if len(sys.argv) > 1 else {'channel': 'chrome'}
+    adlar = [a for a in sys.argv[1:] if a in SAYFALAR]
+    yol = [a for a in sys.argv[1:] if a not in SAYFALAR]
+    secenek = {'executable_path': yol[0]} if yol else {'channel': 'chrome'}
+    secilen = {a: SAYFALAR[a] for a in adlar} or SAYFALAR
     with sync_playwright() as p:
         tarayici = p.chromium.launch(**secenek)
         toplam = 0
-        for ad, (adres, oge, en, boy, tiklanacak) in SAYFALAR.items():
+        for ad, (adres, oge, en, boy, tiklanacak) in secilen.items():
             sayfa = tarayici.new_page(viewport={'width': en, 'height': boy}, device_scale_factor=EN / en,
                                       reduced_motion='reduce', locale='tr-TR')
             sayfa.goto((KOK / adres.split('#')[0]).as_uri() + ('#' + adres.split('#')[1] if '#' in adres else ''))
@@ -80,7 +85,7 @@ def main():
             print(f'{ad}.webp  {len(webp) / 1024:.0f} KB')
             sayfa.close()
         tarayici.close()
-        print(f'{len(SAYFALAR)} resim, toplam {toplam / 1024:.0f} KB')
+        print(f'{len(secilen)} resim, toplam {toplam / 1024:.0f} KB')
 
 
 if __name__ == '__main__':
