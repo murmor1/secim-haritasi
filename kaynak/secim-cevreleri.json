@@ -1,0 +1,1508 @@
+{
+ "kaynak": [
+  {
+   "url": "https://www.resmigazete.gov.tr/eskiler/2023/03/20230303-6.pdf",
+   "erisim": "2026-12-30",
+   "tur": "resmî (Resmî Gazete 3.3.2023 s.32121, YSK Karar 71); PDF Chrome'da sayfa görüntüsünden elle aktarıldı"
+  },
+  {
+   "url": "https://www.ysk.gov.tr/doc/karar/dosya/58015403/2026-109.pdf",
+   "erisim": "2026-12-30",
+   "tur": "resmî (YSK Karar 2026/109, 27.2.2026); PDF Chrome'da sayfa görüntüsünden elle aktarıldı"
+  },
+  {
+   "url": "https://www.ysk.gov.tr/tr/14-mayis-2023-secimleri/82491",
+   "erisim": "2026-12-30",
+   "tur": "resmî (YSK seçim arşivi sayfası); ekran görüntüsü"
+  },
+  {
+   "url": "https://www.lexpera.com.tr/resmi-gazete/metin/yuksek-secim-kurulunun-27-2-2026-tarihli-ve-2026-109-sayili-karari-33185",
+   "erisim": "2026-12-30",
+   "tur": "ikincil; model özeti (RG 3.3.2026 s.33185 bilgisi)"
+  },
+  {
+   "url": "https://tr.wikipedia.org/wiki/Bir_sonraki_T%C3%BCrkiye_genel_se%C3%A7imleri",
+   "erisim": "2026-12-30",
+   "tur": "ikincil; ham metin (çapraz kontrol)"
+  }
+ ],
+ "secim": {
+  "ad": "28. Dönem Milletvekili Genel Seçimi",
+  "tarih": "2023-05-14"
+ },
+ "cevreler": [
+  {
+   "kod": "1",
+   "il": "1",
+   "ad": "Adana",
+   "milletvekili": 15,
+   "ilceler": null
+  },
+  {
+   "kod": "2",
+   "il": "2",
+   "ad": "Adıyaman",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "3",
+   "il": "3",
+   "ad": "Afyonkarahisar",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "4",
+   "il": "4",
+   "ad": "Ağrı",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "5",
+   "il": "5",
+   "ad": "Amasya",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "6-1",
+   "il": "6",
+   "ad": "Ankara 1. Bölge",
+   "milletvekili": 13,
+   "ilceler": [
+    "6-bala",
+    "6-cankaya",
+    "6-elmadag",
+    "6-evren",
+    "6-golbasi",
+    "6-haymana",
+    "6-mamak",
+    "6-polatli",
+    "6-sereflikochisar"
+   ]
+  },
+  {
+   "kod": "6-2",
+   "il": "6",
+   "ad": "Ankara 2. Bölge",
+   "milletvekili": 11,
+   "ilceler": [
+    "6-akyurt",
+    "6-altindag",
+    "6-camlidere",
+    "6-cubuk",
+    "6-gudul",
+    "6-kahramankazan",
+    "6-kalecik",
+    "6-kecioren",
+    "6-kizilcahamam",
+    "6-pursaklar"
+   ]
+  },
+  {
+   "kod": "6-3",
+   "il": "6",
+   "ad": "Ankara 3. Bölge",
+   "milletvekili": 12,
+   "ilceler": [
+    "6-ayas",
+    "6-beypazari",
+    "6-etimesgut",
+    "6-nallihan",
+    "6-sincan",
+    "6-yenimahalle"
+   ]
+  },
+  {
+   "kod": "7",
+   "il": "7",
+   "ad": "Antalya",
+   "milletvekili": 17,
+   "ilceler": null
+  },
+  {
+   "kod": "8",
+   "il": "8",
+   "ad": "Artvin",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "9",
+   "il": "9",
+   "ad": "Aydın",
+   "milletvekili": 8,
+   "ilceler": null
+  },
+  {
+   "kod": "10",
+   "il": "10",
+   "ad": "Balıkesir",
+   "milletvekili": 9,
+   "ilceler": null
+  },
+  {
+   "kod": "11",
+   "il": "11",
+   "ad": "Bilecik",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "12",
+   "il": "12",
+   "ad": "Bingöl",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "13",
+   "il": "13",
+   "ad": "Bitlis",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "14",
+   "il": "14",
+   "ad": "Bolu",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "15",
+   "il": "15",
+   "ad": "Burdur",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "16-1",
+   "il": "16",
+   "ad": "Bursa 1. Bölge",
+   "milletvekili": 10,
+   "ilceler": [
+    "16-buyukorhan",
+    "16-karacabey",
+    "16-mustafakemalpasa",
+    "16-nilufer",
+    "16-orhaneli",
+    "16-osmangazi"
+   ]
+  },
+  {
+   "kod": "16-2",
+   "il": "16",
+   "ad": "Bursa 2. Bölge",
+   "milletvekili": 10,
+   "ilceler": [
+    "16-gemlik",
+    "16-gursu",
+    "16-harmancik",
+    "16-inegol",
+    "16-iznik",
+    "16-keles",
+    "16-kestel",
+    "16-mudanya",
+    "16-orhangazi",
+    "16-yenisehir",
+    "16-yildirim"
+   ]
+  },
+  {
+   "kod": "17",
+   "il": "17",
+   "ad": "Çanakkale",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "18",
+   "il": "18",
+   "ad": "Çankırı",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "19",
+   "il": "19",
+   "ad": "Çorum",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "20",
+   "il": "20",
+   "ad": "Denizli",
+   "milletvekili": 7,
+   "ilceler": null
+  },
+  {
+   "kod": "21",
+   "il": "21",
+   "ad": "Diyarbakır",
+   "milletvekili": 12,
+   "ilceler": null
+  },
+  {
+   "kod": "22",
+   "il": "22",
+   "ad": "Edirne",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "23",
+   "il": "23",
+   "ad": "Elazığ",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "24",
+   "il": "24",
+   "ad": "Erzincan",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "25",
+   "il": "25",
+   "ad": "Erzurum",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "26",
+   "il": "26",
+   "ad": "Eskişehir",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "27",
+   "il": "27",
+   "ad": "Gaziantep",
+   "milletvekili": 14,
+   "ilceler": null
+  },
+  {
+   "kod": "28",
+   "il": "28",
+   "ad": "Giresun",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "29",
+   "il": "29",
+   "ad": "Gümüşhane",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "30",
+   "il": "30",
+   "ad": "Hakkâri",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "31",
+   "il": "31",
+   "ad": "Hatay",
+   "milletvekili": 11,
+   "ilceler": null
+  },
+  {
+   "kod": "32",
+   "il": "32",
+   "ad": "Isparta",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "33",
+   "il": "33",
+   "ad": "Mersin",
+   "milletvekili": 13,
+   "ilceler": null
+  },
+  {
+   "kod": "34-1",
+   "il": "34",
+   "ad": "İstanbul 1. Bölge",
+   "milletvekili": 35,
+   "ilceler": [
+    "34-adalar",
+    "34-atasehir",
+    "34-beykoz",
+    "34-cekmekoy",
+    "34-kadikoy",
+    "34-kartal",
+    "34-maltepe",
+    "34-pendik",
+    "34-sancaktepe",
+    "34-sultanbeyli",
+    "34-sile",
+    "34-tuzla",
+    "34-umraniye",
+    "34-uskudar"
+   ]
+  },
+  {
+   "kod": "34-2",
+   "il": "34",
+   "ad": "İstanbul 2. Bölge",
+   "milletvekili": 27,
+   "ilceler": [
+    "34-bayrampasa",
+    "34-besiktas",
+    "34-beyoglu",
+    "34-esenler",
+    "34-eyupsultan",
+    "34-fatih",
+    "34-gaziosmanpasa",
+    "34-kagithane",
+    "34-sariyer",
+    "34-sultangazi",
+    "34-sisli",
+    "34-zeytinburnu"
+   ]
+  },
+  {
+   "kod": "34-3",
+   "il": "34",
+   "ad": "İstanbul 3. Bölge",
+   "milletvekili": 36,
+   "ilceler": [
+    "34-arnavutkoy",
+    "34-avcilar",
+    "34-bagcilar",
+    "34-bahcelievler",
+    "34-bakirkoy",
+    "34-basaksehir",
+    "34-beylikduzu",
+    "34-buyukcekmece",
+    "34-catalca",
+    "34-esenyurt",
+    "34-gungoren",
+    "34-kucukcekmece",
+    "34-silivri"
+   ]
+  },
+  {
+   "kod": "35-1",
+   "il": "35",
+   "ad": "İzmir 1. Bölge",
+   "milletvekili": 14,
+   "ilceler": [
+    "35-balcova",
+    "35-buca",
+    "35-cesme",
+    "35-gaziemir",
+    "35-guzelbahce",
+    "35-karabaglar",
+    "35-karaburun",
+    "35-konak",
+    "35-menderes",
+    "35-narlidere",
+    "35-seferihisar",
+    "35-selcuk",
+    "35-torbali",
+    "35-urla"
+   ]
+  },
+  {
+   "kod": "35-2",
+   "il": "35",
+   "ad": "İzmir 2. Bölge",
+   "milletvekili": 14,
+   "ilceler": [
+    "35-aliaga",
+    "35-bayindir",
+    "35-bayrakli",
+    "35-bergama",
+    "35-beydag",
+    "35-bornova",
+    "35-cigli",
+    "35-dikili",
+    "35-foca",
+    "35-karsiyaka",
+    "35-kemalpasa",
+    "35-kinik",
+    "35-kiraz",
+    "35-menemen",
+    "35-odemis",
+    "35-tire"
+   ]
+  },
+  {
+   "kod": "36",
+   "il": "36",
+   "ad": "Kars",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "37",
+   "il": "37",
+   "ad": "Kastamonu",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "38",
+   "il": "38",
+   "ad": "Kayseri",
+   "milletvekili": 10,
+   "ilceler": null
+  },
+  {
+   "kod": "39",
+   "il": "39",
+   "ad": "Kırklareli",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "40",
+   "il": "40",
+   "ad": "Kırşehir",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "41",
+   "il": "41",
+   "ad": "Kocaeli",
+   "milletvekili": 14,
+   "ilceler": null
+  },
+  {
+   "kod": "42",
+   "il": "42",
+   "ad": "Konya",
+   "milletvekili": 15,
+   "ilceler": null
+  },
+  {
+   "kod": "43",
+   "il": "43",
+   "ad": "Kütahya",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "44",
+   "il": "44",
+   "ad": "Malatya",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "45",
+   "il": "45",
+   "ad": "Manisa",
+   "milletvekili": 10,
+   "ilceler": null
+  },
+  {
+   "kod": "46",
+   "il": "46",
+   "ad": "Kahramanmaraş",
+   "milletvekili": 8,
+   "ilceler": null
+  },
+  {
+   "kod": "47",
+   "il": "47",
+   "ad": "Mardin",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "48",
+   "il": "48",
+   "ad": "Muğla",
+   "milletvekili": 7,
+   "ilceler": null
+  },
+  {
+   "kod": "49",
+   "il": "49",
+   "ad": "Muş",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "50",
+   "il": "50",
+   "ad": "Nevşehir",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "51",
+   "il": "51",
+   "ad": "Niğde",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "52",
+   "il": "52",
+   "ad": "Ordu",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "53",
+   "il": "53",
+   "ad": "Rize",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "54",
+   "il": "54",
+   "ad": "Sakarya",
+   "milletvekili": 8,
+   "ilceler": null
+  },
+  {
+   "kod": "55",
+   "il": "55",
+   "ad": "Samsun",
+   "milletvekili": 9,
+   "ilceler": null
+  },
+  {
+   "kod": "56",
+   "il": "56",
+   "ad": "Siirt",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "57",
+   "il": "57",
+   "ad": "Sinop",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "58",
+   "il": "58",
+   "ad": "Sivas",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "59",
+   "il": "59",
+   "ad": "Tekirdağ",
+   "milletvekili": 8,
+   "ilceler": null
+  },
+  {
+   "kod": "60",
+   "il": "60",
+   "ad": "Tokat",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "61",
+   "il": "61",
+   "ad": "Trabzon",
+   "milletvekili": 6,
+   "ilceler": null
+  },
+  {
+   "kod": "62",
+   "il": "62",
+   "ad": "Tunceli",
+   "milletvekili": 1,
+   "ilceler": null
+  },
+  {
+   "kod": "63",
+   "il": "63",
+   "ad": "Şanlıurfa",
+   "milletvekili": 14,
+   "ilceler": null
+  },
+  {
+   "kod": "64",
+   "il": "64",
+   "ad": "Uşak",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "65",
+   "il": "65",
+   "ad": "Van",
+   "milletvekili": 8,
+   "ilceler": null
+  },
+  {
+   "kod": "66",
+   "il": "66",
+   "ad": "Yozgat",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "67",
+   "il": "67",
+   "ad": "Zonguldak",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "68",
+   "il": "68",
+   "ad": "Aksaray",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "69",
+   "il": "69",
+   "ad": "Bayburt",
+   "milletvekili": 1,
+   "ilceler": null
+  },
+  {
+   "kod": "70",
+   "il": "70",
+   "ad": "Karaman",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "71",
+   "il": "71",
+   "ad": "Kırıkkale",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "72",
+   "il": "72",
+   "ad": "Batman",
+   "milletvekili": 5,
+   "ilceler": null
+  },
+  {
+   "kod": "73",
+   "il": "73",
+   "ad": "Şırnak",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "74",
+   "il": "74",
+   "ad": "Bartın",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "75",
+   "il": "75",
+   "ad": "Ardahan",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "76",
+   "il": "76",
+   "ad": "Iğdır",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "77",
+   "il": "77",
+   "ad": "Yalova",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "78",
+   "il": "78",
+   "ad": "Karabük",
+   "milletvekili": 3,
+   "ilceler": null
+  },
+  {
+   "kod": "79",
+   "il": "79",
+   "ad": "Kilis",
+   "milletvekili": 2,
+   "ilceler": null
+  },
+  {
+   "kod": "80",
+   "il": "80",
+   "ad": "Osmaniye",
+   "milletvekili": 4,
+   "ilceler": null
+  },
+  {
+   "kod": "81",
+   "il": "81",
+   "ad": "Düzce",
+   "milletvekili": 3,
+   "ilceler": null
+  }
+ ],
+ "gelecek_secim_cevreleri": {
+  "karar": "YSK 2026/109",
+  "karar_tarihi": "2026-02-27",
+  "resmi_gazete": "2026-03-03, sayı 33185",
+  "cevreler": [
+   {
+    "kod": "1",
+    "il": "1",
+    "ad": "Adana",
+    "milletvekili": 15,
+    "ilceler": null
+   },
+   {
+    "kod": "2",
+    "il": "2",
+    "ad": "Adıyaman",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "3",
+    "il": "3",
+    "ad": "Afyonkarahisar",
+    "milletvekili": 6,
+    "ilceler": null
+   },
+   {
+    "kod": "4",
+    "il": "4",
+    "ad": "Ağrı",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "5",
+    "il": "5",
+    "ad": "Amasya",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "6-1",
+    "il": "6",
+    "ad": "Ankara 1. Bölge",
+    "milletvekili": 13,
+    "ilceler": [
+     "6-bala",
+     "6-cankaya",
+     "6-elmadag",
+     "6-evren",
+     "6-golbasi",
+     "6-haymana",
+     "6-mamak",
+     "6-polatli",
+     "6-sereflikochisar"
+    ]
+   },
+   {
+    "kod": "6-2",
+    "il": "6",
+    "ad": "Ankara 2. Bölge",
+    "milletvekili": 11,
+    "ilceler": [
+     "6-akyurt",
+     "6-altindag",
+     "6-camlidere",
+     "6-cubuk",
+     "6-kahramankazan",
+     "6-kalecik",
+     "6-kecioren",
+     "6-kizilcahamam",
+     "6-pursaklar"
+    ]
+   },
+   {
+    "kod": "6-3",
+    "il": "6",
+    "ad": "Ankara 3. Bölge",
+    "milletvekili": 13,
+    "ilceler": [
+     "6-ayas",
+     "6-beypazari",
+     "6-etimesgut",
+     "6-nallihan",
+     "6-sincan",
+     "6-yenimahalle",
+     "6-gudul"
+    ]
+   },
+   {
+    "kod": "7",
+    "il": "7",
+    "ad": "Antalya",
+    "milletvekili": 18,
+    "ilceler": null
+   },
+   {
+    "kod": "8",
+    "il": "8",
+    "ad": "Artvin",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "9",
+    "il": "9",
+    "ad": "Aydın",
+    "milletvekili": 8,
+    "ilceler": null
+   },
+   {
+    "kod": "10",
+    "il": "10",
+    "ad": "Balıkesir",
+    "milletvekili": 9,
+    "ilceler": null
+   },
+   {
+    "kod": "11",
+    "il": "11",
+    "ad": "Bilecik",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "12",
+    "il": "12",
+    "ad": "Bingöl",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "13",
+    "il": "13",
+    "ad": "Bitlis",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "14",
+    "il": "14",
+    "ad": "Bolu",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "15",
+    "il": "15",
+    "ad": "Burdur",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "16-1",
+    "il": "16",
+    "ad": "Bursa 1. Bölge",
+    "milletvekili": 11,
+    "ilceler": [
+     "16-buyukorhan",
+     "16-karacabey",
+     "16-mustafakemalpasa",
+     "16-nilufer",
+     "16-orhaneli",
+     "16-osmangazi"
+    ]
+   },
+   {
+    "kod": "16-2",
+    "il": "16",
+    "ad": "Bursa 2. Bölge",
+    "milletvekili": 10,
+    "ilceler": [
+     "16-gemlik",
+     "16-gursu",
+     "16-harmancik",
+     "16-inegol",
+     "16-iznik",
+     "16-keles",
+     "16-kestel",
+     "16-mudanya",
+     "16-orhangazi",
+     "16-yenisehir",
+     "16-yildirim"
+    ]
+   },
+   {
+    "kod": "17",
+    "il": "17",
+    "ad": "Çanakkale",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "18",
+    "il": "18",
+    "ad": "Çankırı",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "19",
+    "il": "19",
+    "ad": "Çorum",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "20",
+    "il": "20",
+    "ad": "Denizli",
+    "milletvekili": 7,
+    "ilceler": null
+   },
+   {
+    "kod": "21",
+    "il": "21",
+    "ad": "Diyarbakır",
+    "milletvekili": 12,
+    "ilceler": null
+   },
+   {
+    "kod": "22",
+    "il": "22",
+    "ad": "Edirne",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "23",
+    "il": "23",
+    "ad": "Elazığ",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "24",
+    "il": "24",
+    "ad": "Erzincan",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "25",
+    "il": "25",
+    "ad": "Erzurum",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "26",
+    "il": "26",
+    "ad": "Eskişehir",
+    "milletvekili": 7,
+    "ilceler": null
+   },
+   {
+    "kod": "27",
+    "il": "27",
+    "ad": "Gaziantep",
+    "milletvekili": 14,
+    "ilceler": null
+   },
+   {
+    "kod": "28",
+    "il": "28",
+    "ad": "Giresun",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "29",
+    "il": "29",
+    "ad": "Gümüşhane",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "30",
+    "il": "30",
+    "ad": "Hakkâri",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "31",
+    "il": "31",
+    "ad": "Hatay",
+    "milletvekili": 10,
+    "ilceler": null
+   },
+   {
+    "kod": "32",
+    "il": "32",
+    "ad": "Isparta",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "33",
+    "il": "33",
+    "ad": "Mersin",
+    "milletvekili": 13,
+    "ilceler": null
+   },
+   {
+    "kod": "34-1",
+    "il": "34",
+    "ad": "İstanbul 1. Bölge",
+    "milletvekili": 35,
+    "ilceler": [
+     "34-adalar",
+     "34-atasehir",
+     "34-beykoz",
+     "34-cekmekoy",
+     "34-kadikoy",
+     "34-kartal",
+     "34-maltepe",
+     "34-pendik",
+     "34-sancaktepe",
+     "34-sultanbeyli",
+     "34-sile",
+     "34-tuzla",
+     "34-umraniye",
+     "34-uskudar"
+    ]
+   },
+   {
+    "kod": "34-2",
+    "il": "34",
+    "ad": "İstanbul 2. Bölge",
+    "milletvekili": 25,
+    "ilceler": [
+     "34-bayrampasa",
+     "34-besiktas",
+     "34-beyoglu",
+     "34-esenler",
+     "34-eyupsultan",
+     "34-fatih",
+     "34-gaziosmanpasa",
+     "34-kagithane",
+     "34-sariyer",
+     "34-sultangazi",
+     "34-sisli",
+     "34-zeytinburnu"
+    ]
+   },
+   {
+    "kod": "34-3",
+    "il": "34",
+    "ad": "İstanbul 3. Bölge",
+    "milletvekili": 36,
+    "ilceler": [
+     "34-arnavutkoy",
+     "34-avcilar",
+     "34-bagcilar",
+     "34-bahcelievler",
+     "34-bakirkoy",
+     "34-basaksehir",
+     "34-beylikduzu",
+     "34-buyukcekmece",
+     "34-catalca",
+     "34-esenyurt",
+     "34-gungoren",
+     "34-kucukcekmece",
+     "34-silivri"
+    ]
+   },
+   {
+    "kod": "35-1",
+    "il": "35",
+    "ad": "İzmir 1. Bölge",
+    "milletvekili": 14,
+    "ilceler": [
+     "35-balcova",
+     "35-buca",
+     "35-cesme",
+     "35-gaziemir",
+     "35-guzelbahce",
+     "35-karabaglar",
+     "35-karaburun",
+     "35-konak",
+     "35-menderes",
+     "35-narlidere",
+     "35-seferihisar",
+     "35-selcuk",
+     "35-torbali",
+     "35-urla"
+    ]
+   },
+   {
+    "kod": "35-2",
+    "il": "35",
+    "ad": "İzmir 2. Bölge",
+    "milletvekili": 14,
+    "ilceler": [
+     "35-aliaga",
+     "35-bayindir",
+     "35-bayrakli",
+     "35-bergama",
+     "35-beydag",
+     "35-bornova",
+     "35-cigli",
+     "35-dikili",
+     "35-foca",
+     "35-karsiyaka",
+     "35-kemalpasa",
+     "35-kinik",
+     "35-kiraz",
+     "35-menemen",
+     "35-odemis",
+     "35-tire"
+    ]
+   },
+   {
+    "kod": "36",
+    "il": "36",
+    "ad": "Kars",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "37",
+    "il": "37",
+    "ad": "Kastamonu",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "38",
+    "il": "38",
+    "ad": "Kayseri",
+    "milletvekili": 10,
+    "ilceler": null
+   },
+   {
+    "kod": "39",
+    "il": "39",
+    "ad": "Kırklareli",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "40",
+    "il": "40",
+    "ad": "Kırşehir",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "41",
+    "il": "41",
+    "ad": "Kocaeli",
+    "milletvekili": 14,
+    "ilceler": null
+   },
+   {
+    "kod": "42",
+    "il": "42",
+    "ad": "Konya",
+    "milletvekili": 15,
+    "ilceler": null
+   },
+   {
+    "kod": "43",
+    "il": "43",
+    "ad": "Kütahya",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "44",
+    "il": "44",
+    "ad": "Malatya",
+    "milletvekili": 6,
+    "ilceler": null
+   },
+   {
+    "kod": "45",
+    "il": "45",
+    "ad": "Manisa",
+    "milletvekili": 10,
+    "ilceler": null
+   },
+   {
+    "kod": "46",
+    "il": "46",
+    "ad": "Kahramanmaraş",
+    "milletvekili": 8,
+    "ilceler": null
+   },
+   {
+    "kod": "47",
+    "il": "47",
+    "ad": "Mardin",
+    "milletvekili": 6,
+    "ilceler": null
+   },
+   {
+    "kod": "48",
+    "il": "48",
+    "ad": "Muğla",
+    "milletvekili": 8,
+    "ilceler": null
+   },
+   {
+    "kod": "49",
+    "il": "49",
+    "ad": "Muş",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "50",
+    "il": "50",
+    "ad": "Nevşehir",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "51",
+    "il": "51",
+    "ad": "Niğde",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "52",
+    "il": "52",
+    "ad": "Ordu",
+    "milletvekili": 6,
+    "ilceler": null
+   },
+   {
+    "kod": "53",
+    "il": "53",
+    "ad": "Rize",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "54",
+    "il": "54",
+    "ad": "Sakarya",
+    "milletvekili": 8,
+    "ilceler": null
+   },
+   {
+    "kod": "55",
+    "il": "55",
+    "ad": "Samsun",
+    "milletvekili": 9,
+    "ilceler": null
+   },
+   {
+    "kod": "56",
+    "il": "56",
+    "ad": "Siirt",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "57",
+    "il": "57",
+    "ad": "Sinop",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "58",
+    "il": "58",
+    "ad": "Sivas",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "59",
+    "il": "59",
+    "ad": "Tekirdağ",
+    "milletvekili": 8,
+    "ilceler": null
+   },
+   {
+    "kod": "60",
+    "il": "60",
+    "ad": "Tokat",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "61",
+    "il": "61",
+    "ad": "Trabzon",
+    "milletvekili": 6,
+    "ilceler": null
+   },
+   {
+    "kod": "62",
+    "il": "62",
+    "ad": "Tunceli",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "63",
+    "il": "63",
+    "ad": "Şanlıurfa",
+    "milletvekili": 15,
+    "ilceler": null
+   },
+   {
+    "kod": "64",
+    "il": "64",
+    "ad": "Uşak",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "65",
+    "il": "65",
+    "ad": "Van",
+    "milletvekili": 8,
+    "ilceler": null
+   },
+   {
+    "kod": "66",
+    "il": "66",
+    "ad": "Yozgat",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "67",
+    "il": "67",
+    "ad": "Zonguldak",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "68",
+    "il": "68",
+    "ad": "Aksaray",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "69",
+    "il": "69",
+    "ad": "Bayburt",
+    "milletvekili": 1,
+    "ilceler": null
+   },
+   {
+    "kod": "70",
+    "il": "70",
+    "ad": "Karaman",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "71",
+    "il": "71",
+    "ad": "Kırıkkale",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "72",
+    "il": "72",
+    "ad": "Batman",
+    "milletvekili": 5,
+    "ilceler": null
+   },
+   {
+    "kod": "73",
+    "il": "73",
+    "ad": "Şırnak",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "74",
+    "il": "74",
+    "ad": "Bartın",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "75",
+    "il": "75",
+    "ad": "Ardahan",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "76",
+    "il": "76",
+    "ad": "Iğdır",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "77",
+    "il": "77",
+    "ad": "Yalova",
+    "milletvekili": 3,
+    "ilceler": null
+   },
+   {
+    "kod": "78",
+    "il": "78",
+    "ad": "Karabük",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "79",
+    "il": "79",
+    "ad": "Kilis",
+    "milletvekili": 2,
+    "ilceler": null
+   },
+   {
+    "kod": "80",
+    "il": "80",
+    "ad": "Osmaniye",
+    "milletvekili": 4,
+    "ilceler": null
+   },
+   {
+    "kod": "81",
+    "il": "81",
+    "ad": "Düzce",
+    "milletvekili": 3,
+    "ilceler": null
+   }
+  ]
+ },
+ "notlar": [
+  "'cevreler' 14 Mayıs 2023 seçiminde kullanılan düzendir (YSK Karar 71).",
+  "'gelecek_secim_cevreleri' YSK 2026/109 ile belirlenen düzendir; sonraki bir karar/kanun değişikliği bunu değiştirebilir.",
+  "il ve ilçe kodları kütüphaneyle aynıdır: plaka kodunda baştaki sıfır yoktur (\"6-1\").",
+  "PDF'lerden metin çıkarılamadı; rakam ve ilçe adları sayfa görüntülerinden okundu. İl toplamları, 600 toplamı, bölünen illerde mv ve nüfus toplamları ile ilçe eşleşmesi otomatik doğrulandı."
+ ]
+}
