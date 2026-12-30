@@ -22,6 +22,16 @@ Depoyu indirip `index.html` dosyasına çift tıklayın. Bir web sitesine koymak
 
 **Kapsam dışı:** Milletvekili dağılımı hesaplanmaz (D'Hondt, baraj, ittifak yok). Çevrenin milletvekili sayısı yalnızca bilgi olarak yazar.
 
+## Örnekler
+
+Yalnızca görüntüleme içindir; veri ve harita değiştirilemez. Hepsi: [murmor1.github.io/secim-haritasi/ornekler](https://murmor1.github.io/secim-haritasi/ornekler/)
+
+- [Tek il seçim paneli](https://murmor1.github.io/secim-haritasi/ornekler/tek-il.html): bir ilin ilçeleri, il toplamı ve ilçe tablosu. İl adreste seçilebilir: `tek-il.html#il=34`
+- [Gösterge seçici](https://murmor1.github.io/secim-haritasi/ornekler/gosterge.html): önde olan parti, katılım, açılan sandık ya da bir partinin oy oranı
+- [Yakın yarışlar](https://murmor1.github.io/secim-haritasi/ornekler/yakin-yarislar.html): farkın seçilen eşiğin altında kaldığı yerler
+
+Her sayfa çalışan kodunu altında gösterir. İndirilen kopyada `ornekler/index.html` dosyasına çift tıklayın.
+
 ## Kendi verinizi gösterme
 
 ### Dosyadan
@@ -112,6 +122,8 @@ setInterval(function () {
 | Yol | İçerik |
 |---|---|
 | `index.html`, `panel.js`, `panel.css` | Panel |
+| `secim-ortak.js` | Panelin ve örneklerin ortak hesabı, sayı biçimleri ve harita ayarları |
+| `ornekler/` | Örnek sayfalar |
 | `kutuphane/` | turkiye-haritasi 0.3.0 (yayımlanmamış `v0.3` dalı, kayıt `f84eeb9`); küçültülmüş hali de yanındadır |
 | `veri/` | Harita sınırları (değiştirilmemiş kopya) ve seçim çevreleri (`araclar/cevre-uret.js` üretir) |
 | `kaynak/` | Seçim çevrelerinin düzenlenebilir aslı |

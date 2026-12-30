@@ -27,7 +27,7 @@ Ticari ya da kapalı kaynaklı dağıtımdan önce harita çizerinin koşulları
 
 ## Seçim çevreleri
 
-Çevre listeleri YSK kararlarından elle aktarılmıştır; bkz. [kaynak/OKUBENI.md](kaynak/OKUBENI.md).
+Çevre listeleri YSK kararlarından aktarılmış, 30.12.2026 tarihinde ayrı bir kontrolde resmî metinle karşılaştırılmıştır; resmî metin esastır. Bkz. [kaynak/OKUBENI.md](kaynak/OKUBENI.md).
 
 ## Örnek sonuçlar
 
