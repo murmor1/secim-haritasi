@@ -54,8 +54,53 @@ tbody tr:focus-visible { outline: 2px solid #0b57d0; outline-offset: -2px; }
 .ikili::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; border-left: 2px solid #1b1f23; }   /* %50 */
 .ikili-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; }
 
+/* Milletvekili dağılımı */
+main.dagilim { grid-template: "kontrol kontrol" auto "meclis ulke" auto "harita yan" auto "liste yan" 1fr / minmax(0, 1fr) 30rem; }
+.genis { flex: 1 1 100%; font-size: .95rem; }
+.dagilim h2 { margin: 0 0 .5rem; font-size: 1.15rem; }
+.meclis { grid-area: meclis; }
+.meclis svg { display: block; width: 100%; max-width: 46rem; margin: 0 auto; }
+.meclis text { text-anchor: middle; fill: #1b1f23; font-size: 26px; }
+.meclis .buyuk { font-size: 84px; font-weight: 600; }
+.meclis p { text-align: center; }
+.ulke { grid-area: ulke; padding-left: 1.5rem; }
+.ulke .kiyas { margin: 0 0 1.4rem; }
+.kiyas .secili { background: #dfe8f0; font-weight: 600; }
+.kiyas .secili, .kiyas .oteki { padding-right: .6rem; }
+#hesap h3 { margin: 1rem 0 .3rem; font-size: 1rem; }
+#hesap .soluk { margin-top: .5rem; }
+.bolme { overflow-x: auto; }
+.bolme table { font-size: .8rem; }
+.bolme th, .bolme td { padding: .22rem .35rem; border: 1px solid #e3e6e9; }
+.bolme .parti i { width: .55rem; height: .55rem; margin-right: .25rem; }
+.bolme .kazanan { font-weight: 600; white-space: nowrap; }
+.bolme small { float: left; margin-right: .2rem; font-size: .68rem; font-weight: 400; }
+.bolme .toplam > * { background: #f3f5f6; font-weight: 600; border-top: 2px solid #8b939b; }
+.kutular { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.2rem 2.5rem; font-size: .925rem; }
+.kutular ol, .kutular ul { margin: .6rem 0; padding-left: 1.4rem; list-style: revert; }
+.kutular li { margin: .35rem 0; }
+.kaynak { font-size: .85em; color: var(--soluk); }
+
+/* Kutu haritası */
+#kutular svg { display: block; width: 100%; height: auto; }
+#kutular .kareler rect { stroke: #fff; stroke-opacity: .55; stroke-width: 1; }
+#kutular .kareler g { cursor: pointer; }
+#kutular path { fill: none; stroke-linecap: square; pointer-events: none; }
+#kutular .cizgiler path { stroke: #22303c; stroke-width: 1.6; }
+#kutular .ustunde { stroke: #111; stroke-width: 3.5; }
+#kutular .secili-dis { stroke: #fff; stroke-width: 8; }
+#kutular .secili { stroke: #111; stroke-width: 4; }
+#kutular text { text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+#kutular .golgeli { paint-order: stroke; stroke: #1b1f23; stroke-width: 3; font-weight: 600; }
+.kutu-lejant { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .7rem; padding: 0; list-style: none; font-size: .85rem; }
+.kutu-lejant i { display: inline-block; width: .9rem; height: .7rem; margin-right: .35rem; }
+.kutu-lejant .baslik { font-weight: 600; }
+.kutu-ipucu { position: fixed; z-index: 6; max-width: 17rem; padding: .45rem .6rem; background: #fff; border: 1px solid #b4bac0; border-radius: 4px; box-shadow: 0 2px 8px #0003; font-size: .8rem; pointer-events: none; }
+[data-harita="cografi"]:not([hidden]) { margin-top: 1.2rem; }
+
 .nasil { max-width: 1500px; margin: 2rem auto 0; padding: 0 1.5rem; }
 .nasil p { max-width: 75ch; margin: .5rem 0; font-size: .925rem; }
+.nasil code { overflow-wrap: anywhere; }
 code, pre { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .85em; }
 pre { max-height: 24rem; overflow: auto; margin: 0; padding: .8rem 1rem; background: #f6f8f9; border: 1px solid var(--cizgi); border-radius: 6px; font-size: .8rem; }
 
@@ -75,6 +120,11 @@ main.galeri { display: block; }
   .nasil { padding: 0 1rem; }
   aside { padding-top: 1rem; }
 }
+@media (max-width: 1150px) {
+  main.dagilim { grid-template: "kontrol" auto "meclis" auto "ulke" auto "harita" auto "yan" auto "liste" auto / minmax(0, 1fr); }
+  .ulke { padding-left: 0; }
+  .dagilim aside { border-left: 0; padding-left: 0; }
+}
 @media (max-width: 500px) {
   .kontroller label { flex: 1 1 100%; }
   .kontroller select { flex: 1; }
@@ -82,5 +132,11 @@ main.galeri { display: block; }
   th, td { padding: .4rem .25rem; }
   th { font-size: .72rem; }
   table { font-size: .78rem; }
+  .bolme table { font-size: .68rem; }
+  .bolme th { font-size: .62rem; }
+  .bolme small { margin-right: .1rem; font-size: .5rem; }
+  .bolme .parti i { display: none; }
+  .dagilim .liste th { font-size: .62rem; }
+  .dagilim .liste th, .dagilim .liste td, .bolme th, .bolme td { padding-left: .15rem; padding-right: .15rem; }
   .parti i { width: .55rem; height: .55rem; margin-right: .25rem; }
 }

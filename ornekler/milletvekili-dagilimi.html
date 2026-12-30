@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Milletvekili dağılımı — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+</head>
+<body>
+  <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+
+  <header>
+    <div>
+      <h1>Milletvekili dağılımı</h1>
+      <p class="soluk">Uydurma oyların 87 seçim çevresinde sandalyeye dönüşmesi, adım adım</p>
+    </div>
+    <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+  </header>
+
+  <main class="ornek dagilim">
+    <div class="kontroller">
+      <div class="secici" id="senaryolar" role="group" aria-label="Senaryo">
+        <button type="button" data-senaryo="tek">İttifaksız</button>
+        <button type="button" data-senaryo="ittifak">İttifaklı</button>
+        <button type="button" data-senaryo="eski">2018–2022 kuralı</button>
+      </div>
+      <div class="secici" id="duzenler" role="group" aria-label="Çevre düzeni">
+        <span>Çevre düzeni</span>
+        <button type="button" data-duzen="2023">2023</button>
+        <button type="button" data-duzen="2026">2026</button>
+      </div>
+      <p id="senaryo-aciklama" class="genis"></p>
+    </div>
+    <section class="meclis" aria-label="Ülke geneli sandalyeler">
+      <h2>600 sandalye</h2>
+      <div id="yarim-daire"></div>
+      <p class="soluk">Soldan sağa veri dosyasındaki parti sırası; siyasi konum anlatmaz.</p>
+    </section>
+    <section class="ulke" aria-label="Partiler">
+      <h2>Partiler</h2>
+      <table id="parti-tablosu" class="kiyas"></table>
+      <h2>Aynı oylar, üç senaryo</h2>
+      <table id="senaryo-tablosu" class="kiyas"></table>
+      <p id="esitlik" class="soluk"></p>
+    </section>
+    <section class="harita-alani" aria-label="Harita">
+      <h2>Seçim çevreleri</h2>
+      <div id="harita" class="harita"></div>
+    </section>
+    <aside aria-label="Çevrenin hesabı">
+      <h2 id="birim-ad"></h2>
+      <p id="birim-alt" class="soluk"></p>
+      <div id="hesap"></div>
+    </aside>
+    <section class="liste" aria-label="Çevre tablosu">
+      <div class="liste-ust"><h2>Çevrelere göre sandalyeler</h2></div>
+      <div class="kaydir"><table id="tablo"></table></div>
+    </section>
+  </main>
+
+  <section class="nasil kutular">
+    <div>
+      <h2>Kurallar</h2>
+      <ol>
+        <li>Meclis 600 üyelidir; üyeler illere dayalı seçim çevrelerinde nispi temsille seçilir. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.2–4</a></span></li>
+        <li>Sandalye alabilmek için bir partinin ülkedeki geçerli oyların %7’sinden fazlasını alması gerekir. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.33</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2022/04/20220406-1.htm">7393 m.1</a></span></li>
+        <li>İttifaktaki partiler için bu eşikte ittifakın toplam oyuna bakılır. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.33</a></span></li>
+        <li>Çevrede sandalyeler ittifaka değil, her partinin kendi oyuna göre dağıtılır. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.34</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2022/04/20220406-1.htm">7393 m.2</a></span></li>
+        <li>Her partinin oyu 1, 2, 3 … çevrenin milletvekili sayısına kadar bölünür; en büyük bölümler sandalye alır (D’Hondt usulü). <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.34</a>, <a href="https://www.ysk.gov.tr/doc/karar/dosya/82583/2023-224.pdf">YSK Genelge 136 m.11</a></span></li>
+        <li>Son sandalyede eşitlik olursa ad çekilir. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.34</a>, <a href="https://www.ysk.gov.tr/doc/karar/dosya/82583/2023-224.pdf">YSK Genelge 136 m.12</a></span></li>
+        <li>Yalnız ittifaka verilen ortak oylar, ittifakın partilerine kendi oyları oranında paylaştırılır. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.29</a>, <a href="https://www.ysk.gov.tr/doc/karar/dosya/82583/2023-224.pdf">YSK Genelge 136 m.3</a></span></li>
+        <li>Bağımsız adaya eşik uygulanmaz; oyu bölünmeden sıralamaya girer. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.33–34</a>, <a href="https://www.ysk.gov.tr/doc/karar/dosya/82583/2023-224.pdf">YSK Genelge 136 m.11</a></span></li>
+        <li>Yurt dışı ve gümrük oyları çevrelere oransal olarak eklenir. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=298&amp;MevzuatTertip=4">298 m.94/B</a>, <a href="https://www.ysk.gov.tr/doc/karar/dosya/82583/2023-224.pdf">YSK Genelge 136 m.10</a></span></li>
+        <li>Ülke genelinde ayrı bir liste ya da telafi sandalyesi yoktur. <span class="kaynak"><a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=1&amp;MevzuatNo=2839&amp;MevzuatTertip=5">2839 m.34/A’nın iptali</a></span></li>
+        <li>2018–2022 arasında eşik %10’du; çevrede sandalyeler önce ittifakın toplam oyuyla ittifaka, sonra partilerine dağıtılırdı. <span class="kaynak"><a href="https://www.resmigazete.gov.tr/eskiler/2018/03/20180316-28.htm">7102 sayılı Kanun</a>, <a href="https://www.resmigazete.gov.tr/eskiler/2022/04/20220406-1.htm">7393 m.1–2</a></span></li>
+      </ol>
+      <p class="soluk">Kurallar 30.12.2026 tarihinde bu kaynaklardan denetlendi. Sonradan değişmiş olabilir; kullanmadan önce güncel metne bakın.</p>
+    </div>
+    <div>
+      <h2>Bu örnekte sadeleştirilenler</h2>
+      <ul>
+        <li>Partiler, ittifaklar ve oylar uydurmadır.</li>
+        <li>Yurt dışı ve gümrük oyu yoktur.</li>
+        <li>Bağımsız aday yoktur.</li>
+        <li>Ortak oy yoktur: ittifak partilerinin oyları doğrudan partiye verilmiş sayılır.</li>
+        <li>Son sandalyede eşitlik olursa kura yerine sabit bir kural kullanılır: toplam oyu çok olan, o da eşitse parti sırasında önce gelen alır. Kullanıldıysa sayfada yazar.</li>
+        <li>Çevreler ve milletvekili sayıları seçilen düzenden gelir: 2023 (YSK Karar 71) ya da 2026 (YSK Karar 2026/109). “2018–2022 kuralı” da bu düzenlerle hesaplanır.</li>
+        <li>Hangi adayın seçildiği, itiraz ve yenileme süreçleri gösterilmez.</li>
+      </ul>
+      <p><b>Bu sayfa yöntemi gösteren bir örnektir; resmî hesap değildir.</b></p>
+    </div>
+  </section>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>Dağıtım kuralları ayrı bir dosyadadır: <code>secim-dagitim.js</code>. <code>esik()</code> ülke toplamından hangi partilerin hesaba katılacağını,
+      <code>cevre()</code> bir çevrenin sandalyelerini ve hesabın adımlarını verir. Bölümler yuvarlanmadan, tam sayı çarpımlarıyla karşılaştırılır.
+      <code>node araclar/dagitim-test.js</code> aynı dosyayı YSK’nin 136 sayılı Genelgesindeki örneklerle sınar.</p>
+    <p>Veri dosyası <code>SecimVerileri.dagilim</code> bu sayfaya özgüdür: oy oranları birbirinden uzaktır ve bir parti ülke genelinde %7’nin altındadır.
+      Çevre oyları ilçelerden toplanır. Senaryo ve çevre adreste seçilebilir: <code>milletvekili-dagilimi.html#senaryo=ittifak&amp;duzen=2026&amp;cevre=35-1</code></p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2023.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../secim-dagitim.js"></script>
+  <script src="../ornek-veri/ornek-dagilim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, D = SecimDagitim, veri = SecimVerileri.dagilim, dugum = O.dugum;
+  var el = function (id) { return document.getElementById(id); };
+  var sonuclar = {};
+  O.DUZENLER.forEach(function (d) { sonuclar[d] = O.sonuclar(veri, d); });
+  var partiler = sonuclar['2026'].partiler;
+
+  var SENARYOLAR = {
+    tek: {
+      ad: 'İttifaksız', esik: 7, ittifaklar: [], bloklar: [],
+      aciklama: 'Bütün partiler tek başına girer. Eşik %7.'
+    },
+    ittifak: {
+      ad: 'İttifaklı', esik: 7, ittifaklar: veri.ittifaklar, bloklar: [],
+      aciklama: ittifakYazisi() + ' Eşik %7; ittifakta toplam oya bakılır. Çevrede her parti kendi oyuyla hesaba girer.'
+    },
+    eski: {
+      ad: '2018–2022', esik: 10, ittifaklar: veri.ittifaklar, bloklar: veri.ittifaklar,
+      aciklama: ittifakYazisi() + ' Yürürlükten kalkmış kural: eşik %10; çevrede sandalyeler önce ittifakın toplam oyuyla ittifaka, sonra partilerine dağıtılır.'
+    }
+  };
+  var durum = { senaryo: 'ittifak', duzen: '2026', cevre: '1' };
+
+  function kisa(p) { return p.ad.replace(' Partisi', ''); }
+  function ittifakYazisi() {
+    return 'Uydurma ittifaklar: ' + veri.ittifaklar.map(function (i) {
+      return i.ad + ' (' + i.partiler.map(function (k) { return kisa(partiler.get(k)); }).join(', ') + ')';
+    }).join(' ve ') + '.';
+  }
+  function ittifak(kod) { return veri.ittifaklar.find(function (i) { return i.kod === kod; }); }
+
+  // ---- Hesap: senaryo ve düzen başına bir kez ----
+  var saklanan = {};
+  function hesapla(senaryo, duzen) {
+    var anahtar = senaryo + duzen;
+    if (saklanan[anahtar]) return saklanan[anahtar];
+    var s = SENARYOLAR[senaryo], ulke = sonuclar[duzen].ham('ulke');
+    var h = saklanan[anahtar] = { esik: D.esik(ulke.oylar, ulke.gecerli, s.ittifaklar, s.esik), cevreler: {}, toplam: {} };
+    partiler.forEach(function (p) { h.toplam[p.kod] = 0; });
+    O.cevreler[duzen].forEach(function (c) {
+      var sonuc = h.cevreler[c.code] = D.cevre(sonuclar[duzen].ham('cevre', c.code).oylar, c.milletvekili, h.esik, s.bloklar);
+      partiler.forEach(function (p) { h.toplam[p.kod] += sonuc.sandalye[p.kod]; });
+    });
+    return h;
+  }
+  function simdiki() { return hesapla(durum.senaryo, durum.duzen); }
+  function kayit(kod) { return O.cevreler[durum.duzen].get(kod); }
+
+  /** En çok sandalye alan parti; birden çoksa aralarında oyu çok olan, o da eşitse O.ESIT */
+  function ilkParti(kod) {
+    var sandalye = simdiki().cevreler[kod].sandalye, oylar = sonuclar[durum.duzen].ham('cevre', kod).oylar;
+    var sirali = Object.keys(sandalye).sort(function (a, b) { return sandalye[b] - sandalye[a] || oylar[b] - oylar[a]; });
+    var a = sirali[0], b = sirali[1];
+    return sandalye[a] === sandalye[b] && oylar[a] === oylar[b] ? O.ESIT : a;
+  }
+
+  // ---- Harita ----
+  var harita = TurkiyeHaritasi.create('#harita', O.haritaAyarlari({
+    level: O.cevreSeviyesi(durum.duzen),
+    legend: { position: 'below', title: 'En çok sandalye alan parti (eşitse aralarında oyu çok olan)', otherLabel: 'Oyu da eşit', noDataLabel: 'Sonuç yok' },
+    tooltip: function (k) {
+      var kutu = dugum('div'), sandalye = simdiki().cevreler[k.code].sandalye;
+      kutu.appendChild(dugum('b', k.name));
+      kutu.appendChild(dugum('div', kayit(k.code).milletvekili + ' milletvekili'));
+      partiler.forEach(function (p) {
+        if (!sandalye[p.kod]) return;
+        var satir = kutu.appendChild(dugum('div')), renk = satir.appendChild(dugum('span'));
+        satir.style.cssText = 'display:flex;align-items:center;gap:6px;margin-top:3px';
+        renk.style.cssText = 'width:10px;height:10px;border-radius:2px;background:' + p.renk;
+        satir.appendChild(dugum('span', p.ad)).style.flex = '1';
+        satir.appendChild(dugum('b', sandalye[p.kod])).style.marginLeft = '10px';
+      });
+      return kutu;
+    },
+    onSelect: function (secilenler) { sec(secilenler.length ? secilenler[0].code : null); }
+  }));
+
+  function haritaCiz() {
+    var seviye = O.cevreSeviyesi(durum.duzen), kural = O.partiKurali(partiler, seviye), satirlar = {};
+    O.cevreler[durum.duzen].forEach(function (c) { satirlar[c.code] = ilkParti(c.code); });
+    kural.intensity = null;
+    kural.flash = false;
+    harita.show({ level: seviye });
+    harita.data(satirlar, kural);
+    harita.select(durum.cevre);
+  }
+
+  // ---- Yarım daire: 600 nokta, iç içe yaylarda; soldan sağa açıya göre sıralı ----
+  function yarimDaireCiz(toplam) {
+    var SATIR = 11, adet = 600, noktalar = [], agirlik = 0, dagitilan = 0, i, j;
+    var yaricap = function (i) { return 190 + i * 29; };
+    for (i = 0; i < SATIR; i++) agirlik += yaricap(i);
+    for (i = 0; i < SATIR; i++) {
+      var n = i === SATIR - 1 ? adet - dagitilan : Math.round(adet * yaricap(i) / agirlik);
+      dagitilan += n;
+      for (j = 0; j < n; j++) noktalar.push({ aci: Math.PI * (1 - j / (n - 1)), r: yaricap(i) });
+    }
+    noktalar.sort(function (a, b) { return b.aci - a.aci || a.r - b.r; });
+    var parcalar = [], sira = 0;
+    partiler.forEach(function (p) {
+      parcalar.push('<g fill="' + p.renk + '" data-parti="' + p.kod + '">' + noktalar.slice(sira, sira += toplam[p.kod]).map(function (k) {
+        return '<circle cx="' + (500 + k.r * Math.cos(k.aci)).toFixed(1) + '" cy="' + (495 - k.r * Math.sin(k.aci)).toFixed(1) + '" r="8.8"/>';
+      }).join('') + '</g>');
+    });
+    var yazi = Array.from(partiler.values()).map(function (p) { return p.ad + ' ' + toplam[p.kod]; }).join(', ');
+    el('yarim-daire').innerHTML = '<svg viewBox="0 0 1000 510" role="img" aria-label="600 sandalyenin dağılımı: ' + yazi + '">' + parcalar.join('') +
+      '<text x="500" y="440" class="buyuk">600</text><text x="500" y="485" class="kucuk">salt çoğunluk 301</text></svg>';
+  }
+
+  // ---- Küçük tablolar ----
+  function tabloYaz(kap, basliklar, satirlar) {
+    function satir(hucreler, ad) {
+      var tr = dugum('tr');
+      hucreler.forEach(function (h, i) {
+        var hucre = tr.appendChild(dugum(ad, null, i ? 'sayi' : null));
+        if (h && h.sinif) { hucre.classList.add(h.sinif); h = h.metin; }
+        hucre.append(h);
+      });
+      return tr;
+    }
+    kap.replaceChildren.apply(kap, [satir(basliklar, 'th')].concat(satirlar.map(function (s) { return satir(s, 'td'); })));
+  }
+
+  function esikYazisi(kod, h) {
+    var e = h.esik.partiler[kod], oran = O.yuzde(e.oy / sonuclar[durum.duzen].ham('ulke').gecerli);
+    return (e.gecti ? 'Evet: ' : 'Hayır: ') + (e.ittifak ? 'ittifakı ' : 'kendi oyu ') + oran;
+  }
+
+  function ulkeYaz() {
+    var h = simdiki(), ulke = sonuclar[durum.duzen].hesapla('ulke');
+    yarimDaireCiz(h.toplam);
+    tabloYaz(el('parti-tablosu'), ['Parti', 'Oy', 'Sandalye', 'Sandalye oranı', '%' + SENARYOLAR[durum.senaryo].esik + ' eşiğini geçti mi'],
+      Array.from(partiler.values()).map(function (p) {
+        var oran = ulke.partiler.find(function (u) { return u.kod === p.kod; }).oran;
+        return [Ornek.parti(p), O.yuzde(oran), dugum('b', h.toplam[p.kod]), O.yuzde(h.toplam[p.kod] / 600), esikYazisi(p.kod, h)];
+      }));
+    var adlar = Object.keys(SENARYOLAR);
+    tabloYaz(el('senaryo-tablosu'), ['Sandalye'].concat(adlar.map(function (a) { return SENARYOLAR[a].ad; })),
+      Array.from(partiler.values()).map(function (p) {
+        return [Ornek.parti(p)].concat(adlar.map(function (a) {
+          return { metin: String(hesapla(a, durum.duzen).toplam[p.kod]), sinif: a === durum.senaryo ? 'secili' : 'oteki' };
+        }));
+      }));
+    var esit = Object.keys(h.cevreler).filter(function (k) { return h.cevreler[k].esitlik; });
+    el('esitlik').textContent = esit.length
+      ? 'Son sandalyede eşitlik olan çevreler (kura yerine sabit kural kullanıldı): ' + esit.map(function (k) { return kayit(k).name; }).join(', ') + '.'
+      : 'Bu hesapta son sandalyede eşitlik olmadı; eşitlik bozma kuralı hiçbir çevrede kullanılmadı.';
+  }
+
+  // ---- Seçilen çevrenin bölme tablosu ----
+  function bolmeTablosu(adim) {
+    var sira = {}, enBuyuk = 1;
+    adim.kazananlar.forEach(function (k, i) {
+      sira[k.kod + '/' + k.bolen] = i + 1;
+      enBuyuk = Math.max(enBuyuk, k.bolen);
+    });
+    var son = Math.min(adim.adet, enBuyuk + 1), kap = dugum('div', null, 'bolme'), tablo = kap.appendChild(dugum('table'));
+    var bas = tablo.appendChild(dugum('tr'));
+    bas.appendChild(dugum('th', 'Bölen')).scope = 'col';
+    adim.adaylar.forEach(function (a) {
+      var th = bas.appendChild(dugum('th', null, 'sayi'));
+      th.scope = 'col';
+      th.append(a.ittifak ? ittifak(a.kod).ad : Ornek.parti(partiler.get(a.kod)));
+    });
+    for (var b = 1; b <= son; b++) {
+      var tr = tablo.appendChild(dugum('tr'));
+      tr.appendChild(dugum('th', b)).scope = 'row';
+      adim.adaylar.forEach(function (a) {
+        var no = sira[a.kod + '/' + b], td = tr.appendChild(dugum('td', O.sayi(Math.floor(a.oy / b)), 'sayi'));
+        if (!no) return;
+        td.classList.add('kazanan');
+        td.style.background = a.ittifak ? '#d5dbe1' : Ornek.tonu(partiler.get(a.kod).renk, 0.3);
+        td.title = no + '. sandalye';
+        td.prepend(dugum('small', no + '.'));
+      });
+    }
+    var alt = tablo.appendChild(dugum('tr', null, 'toplam'));
+    alt.appendChild(dugum('th', 'Sandalye')).scope = 'row';
+    adim.adaylar.forEach(function (a) { alt.appendChild(dugum('td', adim.sandalye[a.kod], 'sayi')); });
+    var parca = document.createDocumentFragment();
+    parca.append(kap);
+    if (son < adim.adet) parca.append(dugum('p', 'Sonraki bölenlerde (en çok ' + adim.adet + ') sandalye alan yok; satırları yazılmadı.', 'soluk'));
+    if (adim.esitlik) parca.append(dugum('p', 'Son sandalyede eşitlik var; kura yerine sabit kural kullanıldı.', 'deger'));
+    return parca;
+  }
+
+  function cevreYaz() {
+    var k = durum.cevre && kayit(durum.cevre), kap = el('hesap');
+    kap.replaceChildren();
+    el('birim-ad').textContent = k ? k.name : 'Çevrenin hesabı';
+    el('birim-alt').textContent = k ? k.milletvekili + ' milletvekili (' + durum.duzen + ' düzeni)' : 'Haritadan ya da tablodan bir çevre seçin.';
+    if (!k) return;
+    var h = simdiki(), sonuc = h.cevreler[k.code], oylar = sonuclar[durum.duzen].ham('cevre', k.code).oylar;
+    kap.append(dugum('p', 'Her partinin oyu 1, 2, 3 … sayılarına bölünür; en büyük bölümler (renkli) sandalye alır.', 'ozet'));
+    sonuc.adimlar.forEach(function (adim) {
+      if (!adim.adet) return;
+      if (sonuc.adimlar.length > 1) {
+        kap.append(dugum('h3', adim.ittifak ? ittifak(adim.ittifak).ad + ': ' + adim.adet + ' sandalye partilerine' : 'Önce ittifaklara ve tek başına giren partilere'));
+      }
+      kap.append(bolmeTablosu(adim));
+    });
+    var disarida = Array.from(partiler.values()).filter(function (p) { return h.esik.gecenler.indexOf(p.kod) < 0; });
+    if (disarida.length) {
+      kap.append(dugum('p', 'Ülke eşiğini geçemediği için hesapta yok: ' + disarida.map(function (p) {
+        return p.ad + ' (' + O.sayi(oylar[p.kod]) + ' oy)';
+      }).join(', ') + '.', 'soluk'));
+    }
+    kap.append(dugum('p', 'Küçük numara, sandalyenin kaçıncı verildiğidir. Bölümlerin yalnızca tam kısmı yazılır; hesap küsuratı da karşılaştırır.', 'soluk'));
+  }
+
+  // ---- Çevre tablosu ----
+  var tablo = Ornek.tablo(el('tablo'), sec);
+  function listeYaz() {
+    var h = simdiki(), liste = Array.from(partiler.values());
+    tablo.yaz(['Çevre', 'Toplam'].concat(liste.map(kisa)), Array.from(O.cevreler[durum.duzen].values()).sort(O.adaGore).map(function (c) {
+      return { kod: c.code, hucreler: [c.name, c.milletvekili].concat(liste.map(function (p) { return h.cevreler[c.code].sandalye[p.kod] || '–'; })) };
+    }), 1);
+    tablo.sec(durum.cevre);
+  }
+
+  // ---- Durum ve adres ----
+  function adresYaz() {
+    history.replaceState(null, '', '#senaryo=' + durum.senaryo + '&duzen=' + durum.duzen + (durum.cevre ? '&cevre=' + durum.cevre : ''));
+  }
+  function sec(kod) {
+    if (kod === durum.cevre) return;
+    durum.cevre = kod;
+    harita.select(kod);
+    tablo.sec(kod);
+    cevreYaz();
+    adresYaz();
+  }
+  function yaz() {
+    O.basili(el('senaryolar'), 'senaryo', durum.senaryo);
+    O.basili(el('duzenler'), 'duzen', durum.duzen);
+    el('senaryo-aciklama').textContent = SENARYOLAR[durum.senaryo].aciklama;
+    ulkeYaz();
+    haritaCiz();
+    listeYaz();
+    cevreYaz();
+  }
+  function adresOku() {
+    var a = new URLSearchParams(location.hash.slice(1)), s = a.get('senaryo'), d = a.get('duzen'), c = a.get('cevre');
+    if (Object.prototype.hasOwnProperty.call(SENARYOLAR, s)) durum.senaryo = s;
+    if (O.DUZENLER.indexOf(d) >= 0) durum.duzen = d;
+    if (kayit(c)) durum.cevre = c;
+    yaz();
+  }
+
+  Ornek.dugmeler(el('senaryolar'), 'senaryo', function (s) { durum.senaryo = s; yaz(); adresYaz(); });
+  Ornek.dugmeler(el('duzenler'), 'duzen', function (d) { durum.duzen = d; yaz(); adresYaz(); });
+  addEventListener('hashchange', adresOku);
+  adresOku();
+})();
+  </script>
+</body>
+</html>
