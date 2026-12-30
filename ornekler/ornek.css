@@ -1,0 +1,62 @@
+/* Örnek sayfaların ekleri; temel biçim ../panel.css dosyasındadır */
+.baglar { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .9rem; }
+
+main.ornek { grid-template: "kontrol kontrol" auto "harita yan" auto "liste yan" 1fr / minmax(0, 1fr) 21rem; gap: 1.2rem 2rem; }
+.kontroller { grid-area: kontrol; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; }
+.kontroller label, .liste-ust label { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: var(--soluk); }
+.kontroller select { min-width: 0; max-width: 100%; color: #1b1f23; }
+.harita-alani { grid-area: harita; }
+.dar #harita { max-width: 56rem; margin: 0 auto; }
+aside { grid-area: yan; }
+aside h2 { margin-top: 0; }
+#toplam { margin-top: .6rem; }
+#cevreler { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--cizgi); }
+.ozet { margin-bottom: .6rem; font-size: .95rem; }
+.deger { margin-top: .6rem; font-size: 1.1rem; font-weight: 600; }
+.deger:empty { display: none; }
+.esik input { width: 15rem; max-width: 45vw; accent-color: var(--vurgu); }
+.esik output { min-width: 5.5rem; color: #1b1f23; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.liste { grid-area: liste; min-width: 0; }
+.liste h2 { margin: 0; font-size: 1.05rem; }
+.liste-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem; margin-bottom: .5rem; }
+.kaydir { position: relative; max-height: 26rem; overflow: auto; border: 1px solid var(--cizgi); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td { padding: .4rem .7rem; text-align: left; }
+th { position: sticky; top: 0; background: #f3f5f6; font-size: .8rem; color: var(--soluk); }
+td { border-top: 1px solid #eceef0; }
+.sayi { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f6f8f9; }
+tbody tr[aria-current] { background: #dfe8f0; box-shadow: inset 3px 0 var(--vurgu); }
+tbody tr:focus-visible { outline: 2px solid #0b57d0; outline-offset: -2px; }
+.parti { white-space: nowrap; }
+.parti i { display: inline-block; width: .7rem; height: .7rem; margin-right: .4rem; border-radius: 2px; }
+
+.nasil { max-width: 1500px; margin: 2rem auto 0; padding: 0 1.5rem; }
+.nasil p { max-width: 75ch; margin: .5rem 0; font-size: .925rem; }
+code, pre { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .85em; }
+pre { max-height: 24rem; overflow: auto; margin: 0; padding: .8rem 1rem; background: #f6f8f9; border: 1px solid var(--cizgi); border-radius: 6px; font-size: .8rem; }
+
+main.galeri { display: block; }
+.galeri > p { max-width: 75ch; }
+.kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin: 1.4rem 0; padding: 0; list-style: none; }
+.kartlar li { position: relative; padding: 1.1rem 1.2rem; border: 1px solid #b4bac0; border-radius: 8px; }
+.kartlar li:hover { background: #f6f8f9; }
+.kartlar h2 { margin: 0 0 .3rem; font-size: 1.1rem; }
+.kartlar a::after { content: ""; position: absolute; inset: 0; }   /* kartın tamamı tıklanır */
+
+@media (max-width: 900px) {
+  main.ornek { grid-template: "kontrol" auto "harita" auto "yan" auto "liste" auto / minmax(0, 1fr); }
+  .nasil { padding: 0 1rem; }
+  aside { padding-top: 1rem; }
+}
+@media (max-width: 500px) {
+  .kontroller label { flex: 1 1 100%; }
+  .kontroller select { flex: 1; }
+  .esik input { flex: 1; }
+  th, td { padding: .4rem .25rem; }
+  th { font-size: .72rem; }
+  table { font-size: .78rem; }
+  .parti i { width: .55rem; height: .55rem; margin-right: .25rem; }
+}

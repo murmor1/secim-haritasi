@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yakın yarışlar — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+</head>
+<body>
+  <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+
+  <header>
+    <div>
+      <h1>Yakın yarışlar</h1>
+      <p class="soluk">İlk iki parti arasındaki farkın seçilen eşiğin altında kaldığı yerler</p>
+    </div>
+    <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+  </header>
+
+  <main class="ornek">
+    <div class="kontroller">
+      <div class="secici" id="duzeyler" role="group" aria-label="Harita düzeyi">
+        <button type="button" data-duzey="il">İl</button>
+        <button type="button" data-duzey="cevre">Seçim çevresi</button>
+        <button type="button" data-duzey="ilce">İlçe</button>
+      </div>
+      <label class="esik">Eşik
+        <input type="range" id="esik" min="0.5" max="20" step="0.5" value="5">
+        <output id="esik-yazi" for="esik"></output>
+      </label>
+    </div>
+    <section class="harita-alani" aria-label="Harita">
+      <p class="ozet"><b id="sayac"></b> <span id="sayac-alt"></span></p>
+      <div id="harita"></div>
+    </section>
+    <aside aria-label="Birim ayrıntısı">
+      <h2 id="birim-ad"></h2>
+      <p id="birim-alt" class="soluk"></p>
+      <p id="onde"></p>
+      <ul id="partiler"></ul>
+      <dl id="sayilar"></dl>
+    </aside>
+    <section class="liste" aria-label="Yakın yarışlar tablosu">
+      <div class="liste-ust"><h2>Farkı en az olandan başlayarak</h2></div>
+      <div class="kaydir"><table id="tablo"></table></div>
+    </section>
+  </main>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>Fark, birinci ile ikinci partinin oy farkının geçerli oya bölümüdür (<code>oylar</code>, <code>gecerli</code>). İl ve seçim çevresi sonuçları ilçelerden toplanır;
+      çevreler 2026 düzenine göredir. Kütüphanenin <code>data()</code> kuralında eşiğin üstünde kalanlar ayrı bir kategoridir (<code>uzak</code>, soluk renk);
+      yakın yarışların çerçevesi <code>set()</code> ile verilir. Tablo ve harita aynı seçimi <code>select()</code> ile paylaşır.</p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../ornek-veri/ornek-secim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, sonuclar = O.sonuclar(SecimVerileri.ornek, '2026');
+  var el = function (id) { return document.getElementById(id); };
+  var TOPLAM = { il: '81 ilden', cevre: '87 çevreden', ilce: '973 ilçeden' };
+  var duzey = 'cevre', secili = null, birimler = [];
+
+  var harita = TurkiyeHaritasi.create('#harita', O.haritaAyarlari({
+    level: Ornek.seviye(duzey),
+    parentBorderColor: '#a7afb6',
+    tooltip: function (kayit) {
+      var h = sonuclar.hesapla(duzey, kayit.code), kutu = O.ipucu(Ornek.birimAdi(duzey, kayit), h);
+      kutu.appendChild(O.dugum('div', 'Fark ' + O.ondalik(h.fark, 2) + ' puan'));
+      return kutu;
+    },
+    onSelect: function (secilenler) {
+      secili = secilenler.length ? secilenler[0].code : null;
+      ayrintiYaz();
+    }
+  }));
+  var tablo = Ornek.tablo(el('tablo'), function (kod) { harita.select(kod); });
+  var partileriYaz = O.partiListesi(el('partiler'));
+
+  // Ana paneldeki parti kuralı; koyuluk yok, "uzak" kategorisi var
+  function kural() {
+    var k = O.partiKurali(sonuclar.partiler, Ornek.seviye(duzey)), partiAdi = k.format;
+    k.colors.uzak = '#e9ecee';
+    k.format = function (kod) { return kod === 'uzak' ? 'Eşikten uzak' : partiAdi(kod); };
+    k.intensity = null;
+    k.flash = false;
+    return k;
+  }
+
+  function ayrintiYaz() {
+    var h = sonuclar.hesapla(secili ? duzey : 'ulke', secili), kayit = secili && harita.get(secili);
+    el('birim-ad').textContent = kayit ? kayit.name : 'Türkiye geneli';
+    el('birim-alt').textContent = kayit ? Ornek.birimTuru(duzey, kayit) : 'Haritadan ya da tablodan bir birim seçin.';
+    el('onde').textContent = O.ondeYazisi(h);
+    partileriYaz(h);
+    O.sayilariYaz(el('sayilar'), h);
+    tablo.sec(secili);
+  }
+
+  function esikYaz() {
+    var esik = Number(el('esik').value), satirlar = {};
+    var yakinlar = birimler.filter(function (b) { return b.h.fark < esik; });
+    birimler.forEach(function (b) { satirlar[b.kod] = 'uzak'; });
+    yakinlar.forEach(function (b) { satirlar[b.kod] = b.h.kazanan || O.ESIT; });
+    harita.data(satirlar, kural());
+    harita.set(birimler.map(function (b) {
+      var yakin = satirlar[b.kod] !== 'uzak';
+      return { code: b.kod, bordercolor: yakin ? '#1b1f23' : '#fff', borderwidth: !yakin ? 0.4 : duzey === 'ilce' ? 1.4 : 2.4 };
+    }));
+
+    el('esik-yazi').textContent = O.ondalik(esik) + ' puan';
+    el('sayac').textContent = TOPLAM[duzey] + ' ' + Ornek.iyelik(yakinlar.length);
+    el('sayac-alt').textContent = 'eşiğin altında: ilk iki parti arasındaki fark ' + O.ondalik(esik) + ' puandan az.';
+    tablo.yaz(['Birim', 'Önde', 'İkinci', 'Fark (puan)', 'Oy farkı'], yakinlar.map(function (b) {
+      var p = b.h.partiler;
+      return { kod: b.kod, hucreler: [b.ad, Ornek.parti(p[0]), Ornek.parti(p[1]), O.ondalik(b.h.fark, 2), O.sayi(p[0].oy - p[1].oy)] };
+    }), 3);
+    tablo.sec(secili);
+  }
+
+  function duzeyYaz() {
+    harita.show({ level: Ornek.seviye(duzey) });
+    harita.select(null);
+    O.basili(el('duzeyler'), 'duzey', duzey);
+    birimler = harita.get().map(function (k) {
+      return { kod: k.code, ad: Ornek.birimAdi(duzey, k), h: sonuclar.hesapla(duzey, k.code) };
+    }).sort(function (a, b) { return a.h.fark - b.h.fark; });
+    esikYaz();
+    ayrintiYaz();
+  }
+
+  el('esik').addEventListener('input', esikYaz);
+  Ornek.dugmeler(el('duzeyler'), 'duzey', function (d) { duzey = d; duzeyYaz(); });
+  duzeyYaz();
+})();
+  </script>
+</body>
+</html>

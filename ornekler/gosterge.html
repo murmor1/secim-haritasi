@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gösterge seçici — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+</head>
+<body>
+  <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+
+  <header>
+    <div>
+      <h1>Gösterge seçici</h1>
+      <p class="soluk">Aynı harita, seçilen göstergeye göre boyanır</p>
+    </div>
+    <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+  </header>
+
+  <main class="ornek">
+    <div class="kontroller">
+      <div class="secici" id="duzeyler" role="group" aria-label="Harita düzeyi">
+        <button type="button" data-duzey="il">İl</button>
+        <button type="button" data-duzey="cevre">Seçim çevresi</button>
+        <button type="button" data-duzey="ilce">İlçe</button>
+      </div>
+      <label>Gösterge
+        <select id="gosterge">
+          <option value="onde">Önde olan parti</option>
+          <option value="katilim">Katılım oranı</option>
+          <option value="sandik">Açılan sandık oranı</option>
+          <option value="oy">Bir partinin oy oranı</option>
+        </select>
+      </label>
+      <label id="parti-kap">Parti <select id="parti"></select></label>
+      <label>Sayım anı
+        <select id="an">
+          <option value="0.25">Sandıkların %25’i açıkken</option>
+          <option value="0.5">Sandıkların %50’si açıkken</option>
+          <option value="0.75">Sandıkların %75’i açıkken</option>
+          <option value="1" selected>Sayım bitince (%100)</option>
+        </select>
+      </label>
+    </div>
+    <section class="harita-alani" aria-label="Harita">
+      <p id="ozet" class="ozet"></p>
+      <div id="harita"></div>
+    </section>
+    <aside aria-label="Birim ayrıntısı">
+      <h2 id="birim-ad"></h2>
+      <p id="birim-alt" class="soluk"></p>
+      <p id="birim-deger" class="deger"></p>
+      <p id="onde"></p>
+      <ul id="partiler"></ul>
+      <dl id="sayilar"></dl>
+    </aside>
+    <section class="liste" aria-label="Birim tablosu">
+      <div class="liste-ust"><h2 id="tablo-ad"></h2></div>
+      <div class="kaydir"><table id="tablo"></table></div>
+    </section>
+  </main>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>Göstergeler şu alanlardan hesaplanır: <code>oyKullanan / secmen</code> (katılım), <code>acilanSandik / toplamSandik</code>, <code>oylar / gecerli</code> (oy oranı).
+      İl ve seçim çevresi değerleri ilçelerden toplanır; çevreler 2026 düzenine göredir. Kütüphanenin <code>data()</code> çağrısı partide <code>type: 'category'</code>,
+      oranlarda basamaklı <code>type: 'scale'</code> kuralını alır; lejanttaki sınırlar bu kuraldan yazılır (aralığın alt sınırı dahildir).
+      Basamaklar her düzey ve gösterge için ayrı belirlenir. Sayım anları ana paneldeki benzetimin sabit dört anıdır; her açılışta aynı sonucu verir.</p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../ornek-veri/ornek-secim.js"></script>
+  <script src="../ornek-veri/benzetim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, veri = SecimVerileri.ornek, partiler = veri.partiler;
+  var el = function (id) { return document.getElementById(id); };
+  var durum = { duzey: 'il', gosterge: 'katilim', parti: partiler[0].kod, an: 1, secili: null };
+  var sonuclar, anlar = {};
+
+  // Sayısal göstergeler; değer yüzde olarak (0–100), sonuç yoksa null
+  var GOSTERGELER = {
+    katilim: { ad: 'Katılım', renkler: ['#dfeaf4', '#123f6b'], deger: function (h) { return h && h.katilim * 100; } },
+    sandik: {
+      ad: 'Açılan sandık', renkler: ['#eceff1', '#37474f'], aralik: [0, 100],
+      deger: function (h, ham) { return ham.acilanSandik / ham.toplamSandik * 100; }
+    },
+    oy: {
+      deger: function (h) { return h && h.partiler.find(function (p) { return p.kod === durum.parti; }).oran * 100; }
+    }
+  };
+
+  function gosterge() {
+    if (durum.gosterge !== 'oy') return GOSTERGELER[durum.gosterge];
+    var p = partiler.find(function (p) { return p.kod === durum.parti; });
+    return Object.assign({ ad: p.ad + ' oy oranı', renkler: [acikTon(p.renk), p.renk] }, GOSTERGELER.oy);
+  }
+
+  // Parti renginin beyaza yakın tonu
+  function acikTon(renk) {
+    return '#' + [1, 3, 5].map(function (i) {
+      return Math.round(255 - (255 - parseInt(renk.substr(i, 2), 16)) * 0.12).toString(16).padStart(2, '0');
+    }).join('');
+  }
+
+  // Sandıkların verilen oranı açıkken sonuçlar. Benzetimin o orana denk gelen anı aranır.
+  function anSonuclari(oran) {
+    var tam = veri.sonuclar.ilce, az = 0, cok = 1, ilce = tam;
+    function kismi(t) {
+      var s = {};
+      Object.keys(tam).forEach(function (kod) { s[kod] = SecimBenzetimi.kismi(kod, tam[kod], t); });
+      return s;
+    }
+    function acilan(s) {
+      return Object.values(s).reduce(function (a, i) { return [a[0] + i.acilanSandik, a[1] + i.toplamSandik]; }, [0, 0]);
+    }
+    for (var i = 0; oran < 1 && i < 25; i++) {
+      var orta = (az + cok) / 2, a = acilan(ilce = kismi(orta));
+      if (a[0] / a[1] < oran) az = orta; else cok = orta;
+    }
+    return O.sonuclar(Object.assign({}, veri, { sonuclar: { ilce: ilce } }), '2026');
+  }
+
+  // Yuvarlak sayılı, en çok 6 basamak: { alt, ust, adet }
+  function basamaklar(enAz, enCok) {
+    var en = [0.5, 1, 2, 3, 4, 5, 10, 15, 20].find(function (e) {
+      return Math.ceil(enCok / e) - Math.floor(enAz / e) <= 6;
+    });
+    var alt = Math.floor(enAz / en) * en, adet = Math.max(1, Math.ceil(enCok / en) - Math.floor(enAz / en));
+    return { alt: alt, ust: alt + adet * en, adet: adet };
+  }
+
+  function deger(duzey, kod) {
+    return gosterge().deger(sonuclar.hesapla(duzey, kod), sonuclar.ham(duzey, kod));
+  }
+  function yaziyla(v) { return v == null ? 'Henüz sonuç yok' : O.yuzde(v / 100); }
+
+  var harita = TurkiyeHaritasi.create('#harita', O.haritaAyarlari({
+    level: durum.duzey,
+    tooltip: function (kayit) {
+      var ad = Ornek.birimAdi(durum.duzey, kayit);
+      if (durum.gosterge === 'onde') return O.ipucu(ad, sonuclar.hesapla(durum.duzey, kayit.code));
+      return ad + '\n' + gosterge().ad + ': ' + yaziyla(deger(durum.duzey, kayit.code));
+    },
+    onSelect: function (secilenler) {
+      durum.secili = secilenler.length ? secilenler[0].code : null;
+      ayrintiYaz();
+    }
+  }));
+  var tablo = Ornek.tablo(el('tablo'), function (kod) { harita.select(kod); });
+  var partileriYaz = O.partiListesi(el('partiler'));
+
+  function ayrintiYaz() {
+    var duzey = durum.secili ? durum.duzey : 'ulke', kayit = durum.secili && harita.get(durum.secili);
+    var h = sonuclar.hesapla(duzey, durum.secili);
+    el('birim-ad').textContent = kayit ? kayit.name : 'Türkiye geneli';
+    el('birim-alt').textContent = kayit ? Ornek.birimTuru(durum.duzey, kayit) : 'Haritadan ya da tablodan bir birim seçin.';
+    el('birim-deger').textContent = durum.gosterge === 'onde' ? '' : gosterge().ad + ': ' + yaziyla(deger(duzey, durum.secili));
+    el('onde').textContent = O.ondeYazisi(h);
+    partileriYaz(h);
+    O.sayilariYaz(el('sayilar'), h);
+    tablo.sec(durum.secili);
+  }
+
+  // Önde olan parti: ana paneldeki kural
+  function partiGoster(birimler) {
+    harita.data(sonuclar.satirlar(durum.duzey), O.partiKurali(sonuclar.partiler, Ornek.seviye(durum.duzey)));
+    birimler.forEach(function (b) { b.h = sonuclar.hesapla(durum.duzey, b.kod); });
+    el('ozet').textContent = 'Önde olduğu birim sayısı: ' + partiler.map(function (p) {
+      return p.ad + ' ' + birimler.filter(function (b) { return b.h && b.h.kazanan === p.kod; }).length;
+    }).join(' · ');
+    birimler.sort(function (a, b) { return (b.h ? b.h.fark : -1) - (a.h ? a.h.fark : -1); });
+    tablo.yaz(['Birim', 'Önde', 'Fark'], birimler.map(function (b) {
+      return { kod: b.kod, hucreler: [b.ad, b.h ? Ornek.parti(b.h.kazanan && b.h.partiler[0]) : 'Henüz sonuç yok', b.h ? O.ondalik(b.h.fark) : ''] };
+    }), 2);
+  }
+
+  // Sayısal gösterge: basamaklı renk ölçeği
+  function oranGoster(birimler) {
+    var g = gosterge(), satirlar = {};
+    birimler.forEach(function (b) { satirlar[b.kod] = b.deger = deger(durum.duzey, b.kod); });
+    birimler.sort(function (a, b) { return (b.deger == null ? -1 : b.deger) - (a.deger == null ? -1 : a.deger); });
+    var dolu = birimler.filter(function (b) { return b.deger != null; });
+    var enCok = dolu[0].deger, enAz = dolu[dolu.length - 1].deger;
+    var b = g.aralik ? { alt: g.aralik[0], ust: g.aralik[1], adet: 5 } : basamaklar(enAz, enCok);
+
+    harita.data(satirlar, {
+      type: 'scale', level: Ornek.seviye(durum.duzey), domain: [b.alt, b.ust], steps: b.adet, colors: g.renkler,
+      title: g.ad, noDataPattern: 'cizgi', noDataColor: '#eee',
+      format: function (v) { return '%' + v.toLocaleString('tr-TR'); }
+    });
+
+    function nerede(v) {
+      var olanlar = dolu.filter(function (b) { return b.deger === v; });
+      return !olanlar.length ? '' : ' — ' + (olanlar.length > 1 ? olanlar.length + ' birim' : olanlar[0].ad);
+    }
+    var orta = (dolu.length - 1) / 2, ortanca = (dolu[Math.floor(orta)].deger + dolu[Math.ceil(orta)].deger) / 2;
+    el('ozet').textContent = enAz === enCok ? 'Bütün birimlerde ' + yaziyla(enCok) + '.' +
+        (durum.gosterge === 'sandik' ? ' Farkları görmek için daha erken bir sayım anı seçin.' : '')
+      : 'En düşük ' + yaziyla(enAz) + nerede(enAz) + ' · Ortanca ' + yaziyla(ortanca) + nerede(ortanca) +
+        ' · En yüksek ' + yaziyla(enCok) + nerede(enCok);
+    tablo.yaz(['Birim', g.ad], birimler.map(function (b) { return { kod: b.kod, hucreler: [b.ad, yaziyla(b.deger)] }; }), 1);
+  }
+
+  function yaz() {
+    sonuclar = anlar[durum.an] = anlar[durum.an] || anSonuclari(durum.an);
+    harita.show({ level: Ornek.seviye(durum.duzey) });
+    harita.select(durum.secili && harita.get(durum.secili) ? durum.secili : null);
+    O.basili(el('duzeyler'), 'duzey', durum.duzey);
+    el('parti-kap').hidden = durum.gosterge !== 'oy';
+    var birimler = harita.get().sort(O.adaGore).map(function (k) { return { kod: k.code, ad: Ornek.birimAdi(durum.duzey, k) }; });
+    el('tablo-ad').textContent = birimler.length + ' ' + Ornek.COGUL[durum.duzey];
+    (durum.gosterge === 'onde' ? partiGoster : oranGoster)(birimler);
+    ayrintiYaz();
+  }
+
+  partiler.forEach(function (p) { el('parti').add(new Option(p.ad, p.kod)); });
+  ['gosterge', 'parti', 'an'].forEach(function (ad) {
+    el(ad).value = durum[ad];
+    el(ad).addEventListener('change', function () {
+      durum[ad] = ad === 'an' ? Number(this.value) : this.value;
+      yaz();
+    });
+  });
+  Ornek.dugmeler(el('duzeyler'), 'duzey', function (d) { durum.duzey = d; durum.secili = null; yaz(); });
+  yaz();
+})();
+  </script>
+</body>
+</html>
