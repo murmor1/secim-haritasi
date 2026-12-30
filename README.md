@@ -3,6 +3,8 @@
 Seçim sonuçlarını Türkiye haritası üzerinde gösteren panel: il, seçim çevresi ve ilçe düzeyinde önde olan partiyi, oy oranlarını, katılımı ve açılan sandık oranını gösterir; veri geldikçe yenilenir.
 Düz HTML, CSS ve JavaScript'tir: derleme, sunucu ya da başka kütüphane istemez.
 
+**Canlı demo:** [murmor1.github.io/secim-haritasi](https://murmor1.github.io/secim-haritasi/) — demo uydurma örnek veri gösterir.
+
 > **Depodaki bütün sonuçlar örnek veridir; gerçek seçim sonucu değildir.** Partiler, oylar, seçmen ve sandık sayıları uydurmadır. Panel tarafsızdır: gerçek parti, aday ya da sonuç içermez.
 
 Harita, [turkiye-haritasi](https://github.com/murmor1/turkiye-haritasi) kütüphanesiyle çizilir; kopyası bu deponun içindedir.
@@ -102,6 +104,8 @@ setInterval(function () {
 ## Seçim çevreleri
 
 Çevre listeleri ve milletvekili sayıları YSK kararlarından **elle aktarıldı**; kullanmadan önce resmî metinle karşılaştırın. Kaynaklar ve düzeltme yolu: [kaynak/OKUBENI.md](kaynak/OKUBENI.md).
+
+**Denetim:** 30.12.2026 tarihinde iki düzen de ayrı, ikinci bir kontrolde resmî PDF'lerden yeniden okunup karşılaştırıldı; fark bulunmadı. Ayrıntı ve kalan çekinceler: [kaynak/OKUBENI.md](kaynak/OKUBENI.md#denetim).
 
 ## Dosyalar
 
