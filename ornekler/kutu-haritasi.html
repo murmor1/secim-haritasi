@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eşit alanlı kutu haritası — Seçim Haritası örnekleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../panel.css">
+  <link rel="stylesheet" href="ornek.css">
+</head>
+<body>
+  <p class="uyari" role="note"><b>Örnek veri</b> — gerçek seçim sonucu değildir. Partiler ve sayılar uydurmadır.</p>
+
+  <header>
+    <div>
+      <h1>Eşit alanlı kutu haritası</h1>
+      <p class="soluk">Her milletvekili bir kare: 87 seçim çevresi, 600 kare</p>
+    </div>
+    <nav class="baglar" aria-label="Sayfalar">
+      <a href="index.html">← Örnekler</a>
+      <a href="../index.html">Ana panel</a>
+      <a href="https://github.com/murmor1/secim-haritasi">Kaynak kod</a>
+    </nav>
+  </header>
+
+  <main class="ornek">
+    <div class="kontroller">
+      <div class="secici" id="gorunumler" role="group" aria-label="Görünüm">
+        <button type="button" data-gorunum="kutu">Kutu haritası</button>
+        <button type="button" data-gorunum="cografi">Coğrafi harita</button>
+        <button type="button" data-gorunum="ikisi">İkisi birlikte</button>
+      </div>
+      <div class="secici" id="renkler" role="group" aria-label="Karelerin rengi">
+        <span>Kareler</span>
+        <button type="button" data-renk="parti">Önde olan parti</button>
+        <button type="button" data-renk="sandalye">Milletvekilleri</button>
+      </div>
+      <div class="secici" id="duzenler" role="group" aria-label="Çevre düzeni">
+        <span>Çevre düzeni</span>
+        <button type="button" data-duzen="2023">2023</button>
+        <button type="button" data-duzen="2026">2026</button>
+      </div>
+      <p class="genis">Coğrafi haritada geniş alanlı çevreler, milletvekili sayısı az olsa da çok yer kaplar. Kutu haritasında her çevrenin alanı milletvekili sayısı kadardır;
+        yerleri ve komşulukları gerçeğe yakın tutulmuştur, biçimleri gerçek değildir.</p>
+    </div>
+    <section class="harita-alani" aria-label="Haritalar">
+      <div data-harita="kutu">
+        <div id="kutular"></div>
+        <ul id="kutu-lejant" class="kutu-lejant"></ul>
+      </div>
+      <div data-harita="cografi"><div id="harita" class="harita"></div></div>
+    </section>
+    <aside aria-label="Çevre ayrıntısı">
+      <label class="birim-sec">Çevre <select id="birim"></select></label>
+      <h2 id="birim-ad"></h2>
+      <p id="birim-alt" class="soluk"></p>
+      <p id="onde"></p>
+      <p id="sandalye" class="ozet" hidden></p>
+      <ul id="partiler"></ul>
+      <dl id="sayilar"></dl>
+    </aside>
+  </main>
+
+  <div id="kutu-ipucu" class="kutu-ipucu" hidden></div>
+
+  <section class="nasil">
+    <h2>Bu örnek nasıl yapıldı</h2>
+    <p>Karelerin yeri sayfada hesaplanmaz; <code>veri/kutu-yerlesim.js</code> dosyasından okunur. Onu <code>araclar/kutu-yerlesim.js</code> üretir: çevre sınırlarını milletvekili
+      sayısına doğru esnetir, ülkeyi 600 kareye böler, kareleri çevrelere paylaştırır, sonra komşulukları iyileştirir. Her çevrenin kareleri bitişiktir.
+      Gerçekte komşu olan 208 çevre çiftinden 2026 düzeninde 190’ı, 2023 düzeninde 185’i kutu haritasında da komşudur.</p>
+    <p>Kutular düz SVG’dir. Renkleri coğrafi haritadan <code>harita.get()</code> ile alınır, bu yüzden iki görünümde aynıdır: renk önde olan partiyi, koyuluk farkı gösterir.
+      “Milletvekilleri” seçilince her kare bir sandalyedir: aynı uydurma oylar <code>secim-dagitim.js</code> ile ittifaksız ve %7 eşiğiyle dağıtılır;
+      kurallar ve sadeleştirmeler <a href="milletvekili-dagilimi.html">Milletvekili dağılımı</a> sayfasındadır. Resmî hesap değildir.</p>
+    <p>Sayfanın çalışan betiği (aynen buradan okunur):</p>
+    <pre id="kod-goster" tabindex="0" aria-label="Sayfanın betiği"></pre>
+  </section>
+
+  <footer>
+    <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları (ODbL).
+      Harita: <a href="https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg">Maximilian Dörrbecker (Chumwa), Wikimedia Commons</a></p>
+    <p>Seçim çevreleri YSK kararlarından aktarılmış ve resmî metinle karşılaştırılmıştır; resmî metin esastır.
+      Kaynak kod: <a href="https://github.com/murmor1/secim-haritasi">secim-haritasi</a> ·
+      Harita kütüphanesi: <a href="https://github.com/murmor1/turkiye-haritasi">turkiye-haritasi</a></p>
+  </footer>
+
+  <script src="../kutuphane/turkiye-haritasi.js"></script>
+  <script src="../veri/iller.js"></script>
+  <script src="../veri/ilceler.js"></script>
+  <script src="../veri/secim-cevreleri-2023.js"></script>
+  <script src="../veri/secim-cevreleri-2026.js"></script>
+  <script src="../veri/kutu-yerlesim.js"></script>
+  <script src="../secim-ortak.js"></script>
+  <script src="../secim-dagitim.js"></script>
+  <script src="../ornek-veri/ornek-secim.js"></script>
+  <script src="ornek.js"></script>
+  <script id="kod">
+(function () {
+  var O = SecimOrtak, veri = SecimVerileri.ornek, dugum = O.dugum;
+  var el = function (id) { return document.getElementById(id); };
+  var KARE = 20;                            // bir karenin SVG birimi
+  var dar = matchMedia('(max-width: 900px)');
+  var durum = { gorunum: 'kutu', renk: 'parti', duzen: '2026', secili: null };
+  var ustunde = null, sonuclar, sandalyeler, kareler;
+
+  function kayit(kod) { return O.cevreler[durum.duzen].get(kod); }
+
+  // ---- Hesap ----
+  function hesapla() {
+    sonuclar = O.sonuclar(veri, durum.duzen);
+    var ulke = sonuclar.ham('ulke'), esik = SecimDagitim.esik(ulke.oylar, ulke.gecerli, [], 7);
+    sandalyeler = {};
+    O.cevreler[durum.duzen].forEach(function (c) {
+      sandalyeler[c.code] = SecimDagitim.cevre(sonuclar.ham('cevre', c.code).oylar, c.milletvekili, esik, []).sandalye;
+    });
+  }
+  function sandalyeYazisi(kod) {
+    var s = sandalyeler[kod];
+    return Object.keys(s).filter(function (p) { return s[p]; }).sort(function (a, b) { return s[b] - s[a]; }).map(function (p) {
+      return sonuclar.partiler.get(p).ad.replace(' Partisi', '') + ' ' + s[p];
+    }).join(', ');
+  }
+  function ipucu(kod) {
+    var kutu = O.ipucu(kayit(kod).name, sonuclar.hesapla('cevre', kod));
+    kutu.appendChild(dugum('div', kayit(kod).milletvekili + ' milletvekili' + (durum.renk === 'sandalye' ? ': ' + sandalyeYazisi(kod) : '')));
+    return kutu;
+  }
+
+  // ---- Coğrafi harita ----
+  var harita = TurkiyeHaritasi.create('#harita', O.haritaAyarlari({
+    level: O.cevreSeviyesi(durum.duzen),
+    tooltip: function (k) { return ipucu(k.code); },
+    onEnter: function (k) { vurgula(k.code); },
+    onLeave: function () { vurgula(null); },
+    onSelect: function (secilenler) { sec(secilenler.length ? secilenler[0].code : null); }
+  }));
+
+  // ---- Kutular ----
+  /** Çevrenin karelerini saran çizgi */
+  function cerceve(liste) {
+    var kume = new Set(liste.map(String)), d = '';
+    liste.forEach(function (k) {
+      var x = k[0] * KARE, y = k[1] * KARE;
+      if (!kume.has([k[0], k[1] - 1].join())) d += 'M' + x + ' ' + y + 'h' + KARE;
+      if (!kume.has([k[0], k[1] + 1].join())) d += 'M' + x + ' ' + (y + KARE) + 'h' + KARE;
+      if (!kume.has([k[0] - 1, k[1]].join())) d += 'M' + x + ' ' + y + 'v' + KARE;
+      if (!kume.has([k[0] + 1, k[1]].join())) d += 'M' + (x + KARE) + ' ' + y + 'v' + KARE;
+    });
+    return d;
+  }
+
+  /** Yazının yeri: çevrenin ortasına yakın, sığdığı satır. Ad sığmazsa plaka kodu, o da sığmazsa boş. */
+  function etiket(kayit, liste) {
+    var satirlar = {}, punto = dar.matches ? 26 : 13, ortaY = liste.reduce(function (t, k) { return t + k[1]; }, 0) / liste.length;
+    liste.forEach(function (k) { (satirlar[k[1]] = satirlar[k[1]] || []).push(k[0]); });
+    var parcalar = [];                      // satırlardaki kesintisiz kare dizileri
+    Object.keys(satirlar).forEach(function (y) {
+      var bas = null;
+      satirlar[y].sort(function (a, b) { return a - b; }).forEach(function (x, i, s) {
+        if (bas == null) bas = x;
+        if (s[i + 1] !== x + 1) { parcalar.push({ x: bas, y: Number(y), en: x - bas + 1 }); bas = null; }
+      });
+    });
+    var adaylar = [kayit.label.text || kayit.name, kayit.code.split('-')[0]];
+    for (var i = 0; i < adaylar.length; i++) {
+      var en = adaylar[i].length * punto * 0.6 / KARE;
+      var uygun = parcalar.filter(function (p) {
+        // Büyük yazı bir kareden yüksektir: altındaki satırda da yer olmalı
+        return p.en >= en && (punto <= KARE || parcalar.some(function (q) { return q.y === p.y + 1 && q.x <= p.x && q.x + q.en >= p.x + p.en; }));
+      }).sort(function (a, b) { return Math.abs(a.y - ortaY) - Math.abs(b.y - ortaY) || b.en - a.en; })[0];
+      if (uygun) {
+        return { yazi: adaylar[i], punto: punto, x: (uygun.x + uygun.en / 2) * KARE, y: (uygun.y + (punto > KARE ? 1 : 0.5)) * KARE };
+      }
+    }
+    return null;
+  }
+
+  function kutulariCiz() {
+    var y = KutuYerlesim[durum.duzen], bloklar = '', cizgiler = '', yazilar = '';
+    kareler = y.cevreler;
+    O.cevreler[durum.duzen].forEach(function (c) {
+      var renk = harita.get(c.code).bgcolor, h = sonuclar.hesapla('cevre', c.code), renkler = null;
+      if (durum.renk === 'sandalye') {      // çok sandalyeli parti önce
+        renkler = [];
+        h.partiler.forEach(function (p) { for (var i = 0; i < sandalyeler[c.code][p.kod]; i++) renkler.push(p.renk); });
+      }
+      // Aynı partinin kareleri yan yana dursun diye kareler sütun sütun boyanır
+      var liste = kareler[c.code].slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      bloklar += '<g data-kod="' + c.code + '">' + liste.map(function (k, i) {
+        return '<rect x="' + k[0] * KARE + '" y="' + k[1] * KARE + '" width="' + KARE + '" height="' + KARE + '" fill="' + (renkler ? renkler[i] : renk) + '"/>';
+      }).join('') + '</g>';
+      cizgiler += '<path d="' + cerceve(liste) + '"/>';
+      var e = etiket(c, liste);
+      if (e) {
+        yazilar += '<text x="' + e.x + '" y="' + e.y + '" font-size="' + e.punto + '" class="' + (renkler ? 'golgeli' : '') + '" fill="' +
+          (renkler ? '#fff' : harita.get(c.code).label.color) + '">' + e.yazi + '</text>';
+      }
+    });
+    el('kutular').innerHTML = '<svg viewBox="-3 -3 ' + (y.en * KARE + 6) + ' ' + (y.boy * KARE + 6) + '" role="img" aria-label="Kutu haritası: 87 çevre, 600 kare. Çevreler “Çevre” listesinden de seçilebilir.">' +
+      '<g class="kareler">' + bloklar + '</g><g class="cizgiler">' + cizgiler + '</g><g class="yazilar">' + yazilar +
+      '</g><path class="ustunde"/><path class="secili-dis"/><path class="secili"/></svg>';
+    isaretle();
+  }
+
+  function isaretle() {
+    var svg = el('kutular').firstChild;
+    function yol(kod) { return kod ? cerceve(kareler[kod]) : ''; }
+    svg.querySelector('.ustunde').setAttribute('d', yol(ustunde));
+    svg.querySelectorAll('.secili, .secili-dis').forEach(function (p) { p.setAttribute('d', yol(durum.secili)); });
+  }
+
+  /** Fareyle üzerine gelinen çevre iki görünümde de işaretlenir */
+  function vurgula(kod) {
+    if (kod === ustunde) return;
+    if (ustunde) harita.reset(ustunde);
+    ustunde = kod;
+    if (kod) harita.set({ code: kod, bordercolor: '#111', borderwidth: 3 });
+    isaretle();
+  }
+
+  // ---- Kutuların fare olayları ----
+  function olaydakiKod(e) { var g = e.target.closest('[data-kod]'); return g && g.dataset.kod; }
+  function ipucuKapat() { el('kutu-ipucu').hidden = true; vurgula(null); }
+  el('kutular').addEventListener('pointermove', function (e) {
+    var kod = olaydakiKod(e), kutu = el('kutu-ipucu');
+    if (!kod) { ipucuKapat(); return; }
+    if (kod !== ustunde || kutu.hidden) kutu.replaceChildren(ipucu(kod));
+    vurgula(kod);
+    kutu.hidden = false;
+    kutu.style.left = Math.max(4, Math.min(e.clientX + 14, document.documentElement.clientWidth - kutu.offsetWidth - 4)) + 'px';
+    kutu.style.top = (e.clientY + 18 + kutu.offsetHeight > innerHeight ? e.clientY - kutu.offsetHeight - 10 : e.clientY + 18) + 'px';
+  });
+  el('kutular').addEventListener('pointerleave', ipucuKapat);
+  el('kutular').addEventListener('click', function (e) {
+    var kod = olaydakiKod(e);
+    if (kod) sec(kod === durum.secili ? null : kod);
+  });
+
+  // ---- Lejant ----
+  function lejantYaz() {
+    var parti = durum.renk === 'parti';
+    el('kutu-lejant').replaceChildren.apply(el('kutu-lejant'), [dugum('li', parti ? 'Önde olan parti' : 'Kare: sandalyeyi alan parti', 'baslik')].concat(
+      Array.from(sonuclar.partiler.values()).map(function (p) {
+        var li = dugum('li');
+        li.appendChild(dugum('i')).style.background = p.renk;
+        li.append(p.ad);
+        return li;
+      }), dugum('li', parti ? 'Açık renk: fark az · koyu renk: fark 30 puan ve üstü · sayılar plaka kodu' : 'Kalın çizgi: çevre sınırı · sayılar plaka kodu', 'soluk')));
+  }
+
+  // ---- Yan panel ----
+  var partileriYaz = O.partiListesi(el('partiler'));
+  function ayrintiYaz() {
+    var k = durum.secili && kayit(durum.secili), h = sonuclar.hesapla(k ? 'cevre' : 'ulke', durum.secili);
+    el('birim').value = durum.secili || '';
+    el('birim-ad').textContent = k ? k.name : 'Türkiye geneli';
+    el('birim-alt').textContent = k ? 'Seçim çevresi · ' + k.milletvekili + ' milletvekili (' + durum.duzen + ' düzeni)' : 'Haritadan ya da listeden bir çevre seçin.';
+    el('onde').textContent = O.ondeYazisi(h);
+    el('sandalye').hidden = !(k && durum.renk === 'sandalye');
+    if (k) el('sandalye').textContent = 'Sandalyeler: ' + sandalyeYazisi(k.code);
+    partileriYaz(h);
+    O.sayilariYaz(el('sayilar'), h);
+  }
+
+  function sec(kod) {
+    if (kod === durum.secili) return;
+    durum.secili = kod;
+    harita.select(kod);
+    isaretle();
+    ayrintiYaz();
+  }
+
+  function yaz() {
+    O.basili(el('gorunumler'), 'gorunum', durum.gorunum);
+    O.basili(el('renkler'), 'renk', durum.renk);
+    O.basili(el('duzenler'), 'duzen', durum.duzen);
+    document.querySelectorAll('[data-harita]').forEach(function (d) { d.hidden = durum.gorunum !== 'ikisi' && durum.gorunum !== d.dataset.harita; });
+    el('renkler').hidden = durum.gorunum === 'cografi';
+    kutulariCiz();
+    lejantYaz();
+    ayrintiYaz();
+  }
+
+  function duzenDegistir(duzen) {
+    durum.duzen = duzen;
+    hesapla();
+    var seviye = O.cevreSeviyesi(duzen);
+    harita.show({ level: seviye });
+    harita.data(sonuclar.satirlar('cevre'), O.partiKurali(sonuclar.partiler, seviye));
+    harita.select(durum.secili);
+    el('birim').replaceChildren.apply(el('birim'), [new Option('Türkiye', '')].concat(
+      Array.from(O.cevreler[duzen].values()).sort(O.adaGore).map(function (c) { return new Option(c.name, c.code); })));
+    yaz();
+  }
+
+  Ornek.dugmeler(el('gorunumler'), 'gorunum', function (g) { durum.gorunum = g; yaz(); });
+  Ornek.dugmeler(el('renkler'), 'renk', function (r) { durum.renk = r; yaz(); });
+  Ornek.dugmeler(el('duzenler'), 'duzen', duzenDegistir);
+  el('birim').addEventListener('change', function () { sec(this.value || null); });
+  dar.addEventListener('change', kutulariCiz);
+  duzenDegistir(durum.duzen);
+})();
+  </script>
+</body>
+</html>
