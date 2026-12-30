@@ -3,7 +3,7 @@
  * Panelin içine karışmaz: dışarıdaki bir sayfanın yapacağı gibi yalnızca SecimPaneli.yukle() çağırır.
  * Gerçek kullanımda bu dosya sayfadan çıkarılır.
  *
- * Sayım düğmeleri olmayan sayfada yalnızca SecimBenzetimi.kismi() verir (bkz. ornekler/gosterge.html).
+ * Sayım düğmeleri olmayan sayfada yalnızca SecimBenzetimi verir (bkz. ornekler/gosterge.html, yayin-ekrani.html).
  */
 (function () {
   'use strict';
@@ -40,15 +40,21 @@
     };
   }
 
-  window.SecimBenzetimi = { kismi: kismi };
+  // Bütün ilçelerin t anındaki kısmi sonuçları
+  function hepsi(ilceler, t) {
+    var s = {};
+    Object.keys(ilceler).forEach(function (kod) { s[kod] = kismi(kod, ilceler[kod], t); });
+    return s;
+  }
+
+  window.SecimBenzetimi = { kismi: kismi, hepsi: hepsi };
   if (!baslat) return;
 
   function goster() {
-    var t = adim / ADIM, ilce = {};
+    var t = adim / ADIM;
     cubuk.value = t;
     if (adim === ADIM) { SecimPaneli.yukle(tam); return; }
-    Object.keys(tam.sonuclar.ilce).forEach(function (kod) { ilce[kod] = kismi(kod, tam.sonuclar.ilce[kod], t); });
-    SecimPaneli.yukle(Object.assign({}, tam, { sonuclar: { ilce: ilce } }));
+    SecimPaneli.yukle(Object.assign({}, tam, { sonuclar: { ilce: hepsi(tam.sonuclar.ilce, t) } }));
   }
 
   function dur(yazi) {
