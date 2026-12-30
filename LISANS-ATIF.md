@@ -1,0 +1,34 @@
+# Lisans ve atıf bilgisi
+
+Bu dosya yalnızca bilinen olguları sıralar; hukuki değerlendirme içermez.
+
+## Kod
+
+`index.html`, `panel.js`, `panel.css`, `kutuphane/`, `araclar/` ve `ornek-veri/` içindeki kod MIT lisansı altındadır; bkz. [LICENSE](LICENSE).
+
+## Harita verisi
+
+`veri/` altındaki sınırlar MIT kapsamında **değildir**; MIT lisansı bu veriyi kapsamaz ve yeniden lisanslamaz. Seçim çevresi dosyalarındaki sınırlar da aynı veriden, ilçeler birleştirilerek üretilmiştir.
+
+- Dosya: “Map of the administrative divisions of Turkey.svg”, Wikimedia Commons
+- Çizen: Maximilian Dörrbecker (Chumwa)
+- Yükleme tarihi: 2 Kasım 2020
+- Adres: https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg
+- Dosya sayfası, eserin OpenStreetMap bilgisi içerdiğini ve bu bilginin Open Database License (ODbL) ile sunulduğunu belirtir.
+- Sayfa, çizerin kendi çizimi için ayrı bir lisans adı vermez.
+
+Haritanın yayımlandığı her yerde şu iki satır görünmelidir (panelin alt bölümünde vardır):
+
+> © OpenStreetMap katkıcıları (ODbL)
+>
+> Harita: Maximilian Dörrbecker (Chumwa), Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Map_of_the_administrative_divisions_of_Turkey.svg
+
+Ticari ya da kapalı kaynaklı dağıtımdan önce harita çizerinin koşulları netleştirilmeli, gerekirse hukuki danışmanlık alınmalıdır.
+
+## Seçim çevreleri
+
+Çevre listeleri YSK kararlarından elle aktarılmıştır; bkz. [kaynak/OKUBENI.md](kaynak/OKUBENI.md).
+
+## Örnek sonuçlar
+
+`ornek-veri/ornek-secim.js` uydurmadır; hiçbir gerçek seçimin sonucunu içermez.
